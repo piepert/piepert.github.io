@@ -32,7 +32,9 @@
       --tw-skew-x: initial;
       --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
+      --tw-divide-y-reverse: 0;
       --tw-border-style: solid;
+      --tw-leading: initial;
       --tw-font-weight: initial;
       --tw-tracking: initial;
       --tw-ordinal: initial;
@@ -96,6 +98,7 @@
     --color-red-700: oklch(50.5% .213 27.518);
     --color-red-800: oklch(44.4% .177 26.899);
     --color-red-900: oklch(39.6% .141 25.723);
+    --color-red-950: oklch(25.8% .092 26.042);
     --color-amber-50: oklch(98.7% .022 95.277);
     --color-amber-100: oklch(96.2% .059 95.617);
     --color-amber-200: oklch(92.4% .12 95.746);
@@ -103,13 +106,17 @@
     --color-amber-400: oklch(82.8% .189 84.429);
     --color-amber-600: oklch(66.6% .179 58.318);
     --color-amber-700: oklch(55.5% .163 48.998);
+    --color-amber-800: oklch(47.3% .137 46.201);
     --color-amber-900: oklch(41.4% .112 45.904);
     --color-amber-950: oklch(27.9% .077 45.635);
     --color-emerald-50: oklch(97.9% .021 166.113);
+    --color-emerald-100: oklch(95% .052 163.051);
     --color-emerald-200: oklch(90.5% .093 164.15);
     --color-emerald-600: oklch(59.6% .145 163.225);
     --color-emerald-700: oklch(50.8% .118 165.612);
+    --color-emerald-800: oklch(43.2% .095 166.913);
     --color-emerald-900: oklch(37.8% .077 168.94);
+    --color-emerald-950: oklch(26.2% .051 172.552);
     --color-teal-100: oklch(95.3% .051 180.801);
     --color-teal-200: oklch(91% .096 180.426);
     --color-teal-700: oklch(51.1% .096 186.391);
@@ -125,6 +132,7 @@
     --color-blue-700: oklch(48.8% .243 264.376);
     --color-blue-800: oklch(42.4% .199 265.638);
     --color-blue-900: oklch(37.9% .146 265.522);
+    --color-blue-950: oklch(28.2% .091 267.935);
     --color-rose-50: oklch(96.9% .015 12.422);
     --color-rose-100: oklch(94.1% .03 12.58);
     --color-slate-50: oklch(98.4% .003 247.858);
@@ -152,6 +160,8 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --tracking-tight: -.025em;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
     --radius-md: .375rem;
     --radius-lg: .5rem;
     --radius-xl: .75rem;
@@ -487,10 +497,6 @@
     right: calc(var(--spacing) * -1);
   }
 
-  .-right-1\.5 {
-    right: calc(var(--spacing) * -1.5);
-  }
-
   .-right-2 {
     right: calc(var(--spacing) * -2);
   }
@@ -541,10 +547,6 @@
 
   .left-1\/2 {
     left: 50%;
-  }
-
-  .z-20 {
-    z-index: 20;
   }
 
   .z-30 {
@@ -603,6 +605,14 @@
 
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * .5);
+  }
+
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
   }
 
   .mb-2 {
@@ -709,6 +719,10 @@
     height: 100vh;
   }
 
+  .max-h-52 {
+    max-height: calc(var(--spacing) * 52);
+  }
+
   .min-h-0 {
     min-height: 0;
   }
@@ -783,14 +797,6 @@
 
   .min-w-0 {
     min-width: 0;
-  }
-
-  .min-w-3 {
-    min-width: calc(var(--spacing) * 3);
-  }
-
-  .min-w-3\.5 {
-    min-width: calc(var(--spacing) * 3.5);
   }
 
   .min-w-6 {
@@ -941,16 +947,52 @@
     gap: calc(var(--spacing) * 6);
   }
 
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   :where(.space-y-2 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
   }
 
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
   :where(.space-y-5 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+
+  :where(.divide-y > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  }
+
+  :where(.divide-slate-100 > :not(:last-child)) {
+    border-color: var(--color-slate-100);
+  }
+
+  .truncate {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .overflow-auto {
@@ -1021,6 +1063,11 @@
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
+  }
+
+  .border-l {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
   }
 
   .border-dashed {
@@ -1218,6 +1265,16 @@
     background-color: var(--color-amber-50);
   }
 
+  .bg-amber-50\/80 {
+    background-color: #fffbebcc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-amber-50\/80 {
+      background-color: color-mix(in oklab, var(--color-amber-50) 80%, transparent);
+    }
+  }
+
   .bg-amber-50\/90 {
     background-color: #fffbebe6;
   }
@@ -1253,6 +1310,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-blue-50\/70 {
       background-color: color-mix(in oklab, var(--color-blue-50) 70%, transparent);
+    }
+  }
+
+  .bg-blue-50\/90 {
+    background-color: #eff6ffe6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-blue-50\/90 {
+      background-color: color-mix(in oklab, var(--color-blue-50) 90%, transparent);
     }
   }
 
@@ -1312,6 +1379,14 @@
     }
   }
 
+  .bg-emerald-100 {
+    background-color: var(--color-emerald-100);
+  }
+
+  .bg-emerald-700 {
+    background-color: var(--color-emerald-700);
+  }
+
   .bg-red-100 {
     background-color: var(--color-red-100);
   }
@@ -1358,6 +1433,26 @@
     }
   }
 
+  .bg-slate-50\/60 {
+    background-color: #f8fafc99;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-50\/60 {
+      background-color: color-mix(in oklab, var(--color-slate-50) 60%, transparent);
+    }
+  }
+
+  .bg-slate-50\/80 {
+    background-color: #f8fafccc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-50\/80 {
+      background-color: color-mix(in oklab, var(--color-slate-50) 80%, transparent);
+    }
+  }
+
   .bg-slate-100 {
     background-color: var(--color-slate-100);
   }
@@ -1384,6 +1479,10 @@
 
   .bg-slate-200 {
     background-color: var(--color-slate-200);
+  }
+
+  .bg-slate-300 {
+    background-color: var(--color-slate-300);
   }
 
   .bg-slate-800 {
@@ -1460,6 +1559,10 @@
     }
   }
 
+  .stroke-\[2\.5\] {
+    stroke-width: 2.5px;
+  }
+
   .p-1 {
     padding: var(--spacing);
   }
@@ -1474,6 +1577,14 @@
 
   .p-2\.5 {
     padding: calc(var(--spacing) * 2.5);
+  }
+
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
   }
 
   .p-7 {
@@ -1592,16 +1703,22 @@
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
 
-  .text-\[8px\] {
-    font-size: 8px;
-  }
-
   .text-\[10px\] {
     font-size: 10px;
   }
 
   .text-\[11px\] {
     font-size: 11px;
+  }
+
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
   }
 
   .font-bold {
@@ -1636,6 +1753,10 @@
     color: var(--color-amber-700);
   }
 
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+
   .text-amber-900 {
     color: var(--color-amber-900);
   }
@@ -1656,6 +1777,10 @@
     color: var(--color-blue-900);
   }
 
+  .text-blue-950 {
+    color: var(--color-blue-950);
+  }
+
   .text-emerald-600 {
     color: var(--color-emerald-600);
   }
@@ -1666,6 +1791,10 @@
 
   .text-emerald-900 {
     color: var(--color-emerald-900);
+  }
+
+  .text-emerald-950 {
+    color: var(--color-emerald-950);
   }
 
   .text-red-500 {
@@ -1686,6 +1815,10 @@
 
   .text-red-900 {
     color: var(--color-red-900);
+  }
+
+  .text-red-950 {
+    color: var(--color-red-950);
   }
 
   .text-slate-300 {
@@ -1976,6 +2109,10 @@
       border-color: var(--color-slate-400);
     }
 
+    .hover\:bg-amber-100:hover {
+      background-color: var(--color-amber-100);
+    }
+
     .hover\:bg-blue-100:hover {
       background-color: var(--color-blue-100);
     }
@@ -1984,8 +2121,16 @@
       background-color: var(--color-blue-800);
     }
 
+    .hover\:bg-emerald-800:hover {
+      background-color: var(--color-emerald-800);
+    }
+
     .hover\:bg-red-50:hover {
       background-color: var(--color-red-50);
+    }
+
+    .hover\:bg-slate-50:hover {
+      background-color: var(--color-slate-50);
     }
 
     .hover\:bg-slate-100:hover {
@@ -2069,6 +2214,10 @@
   @media (min-width: 64rem) {
     .lg\:grid-cols-\[290px_minmax\(0\,1fr\)\] {
       grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    .lg\:grid-cols-\[290px_minmax\(0\,1fr\)_350px\] {
+      grid-template-columns: 290px minmax(0, 1fr) 350px;
     }
   }
 }
@@ -2166,10 +2315,21 @@
   initial-value: 0;
 }
 
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false
 }
 
 @property --tw-font-weight {
@@ -13875,7 +14035,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var Icon = (0, import_react$1.forwardRef)(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => (0, import_react$1.createElement)("svg", {
+	var Icon = import_react$1.forwardRef(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => import_react$1.createElement("svg", {
 		ref,
 		...defaultAttributes,
 		width: size,
@@ -13885,7 +14045,7 @@
 		className: mergeClasses("lucide", className),
 		...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
 		...rest
-	}, [...iconNode.map(([tag, attrs]) => (0, import_react$1.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
+	}, [...iconNode.map(([tag, attrs]) => import_react$1.createElement(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
 	// node_modules/lucide-react/dist/esm/createLucideIcon.js
 	/**
 	* @license lucide-react v0.546.0 - ISC
@@ -13894,7 +14054,7 @@
 	* See the LICENSE file in the root directory of this source tree.
 	*/
 	var createLucideIcon = (iconName, iconNode) => {
-		const Component = (0, import_react$1.forwardRef)(({ className, ...props }, ref) => (0, import_react$1.createElement)(Icon, {
+		const Component = import_react$1.forwardRef(({ className, ...props }, ref) => import_react$1.createElement(Icon, {
 			ref,
 			iconNode,
 			className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
@@ -13931,12 +14091,35 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
+	var ArrowRight = createLucideIcon("arrow-right", [["path", {
+		d: "M5 12h14",
+		key: "1ays0h"
+	}], ["path", {
+		d: "m12 5 7 7-7 7",
+		key: "xquz4c"
+	}]]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
 	var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
 		d: "M7 7h10v10",
 		key: "1tivn9"
 	}], ["path", {
 		d: "M7 17 17 7",
 		key: "1vkiza"
+	}]]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Check = createLucideIcon("check", [["path", {
+		d: "M20 6 9 17l-5-5",
+		key: "1gmf2c"
 	}]]);
 	/**
 	* @license lucide-react v0.546.0 - ISC
@@ -14011,6 +14194,26 @@
 		["path", {
 			d: "m7 10 5 5 5-5",
 			key: "brsn70"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var Lightbulb = createLucideIcon("lightbulb", [
+		["path", {
+			d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",
+			key: "1gvzjb"
+		}],
+		["path", {
+			d: "M9 18h6",
+			key: "x1upvd"
+		}],
+		["path", {
+			d: "M10 22h4",
+			key: "ceow96"
 		}]
 	]);
 	/**
@@ -14130,6 +14333,38 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
+	var Trophy = createLucideIcon("trophy", [
+		["path", {
+			d: "M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978",
+			key: "1n3hpd"
+		}],
+		["path", {
+			d: "M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978",
+			key: "rfe1zi"
+		}],
+		["path", {
+			d: "M18 9h1.5a1 1 0 0 0 0-5H18",
+			key: "7xy6bh"
+		}],
+		["path", {
+			d: "M4 22h16",
+			key: "57wxv0"
+		}],
+		["path", {
+			d: "M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z",
+			key: "1mhfuq"
+		}],
+		["path", {
+			d: "M6 9H4.5a1 1 0 0 1 0-5H6",
+			key: "tex48p"
+		}]
+	]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
 	var Undo2 = createLucideIcon("undo-2", [["path", {
 		d: "M9 14 4 9l5-5",
 		key: "102s5s"
@@ -14181,6 +14416,19 @@
 			key: "ox905f"
 		}]
 	]);
+	/**
+	* @license lucide-react v0.546.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var X = createLucideIcon("x", [["path", {
+		d: "M18 6 6 18",
+		key: "1bl5f8"
+	}], ["path", {
+		d: "m6 6 12 12",
+		key: "d8bk6v"
+	}]]);
 	/**
 	* @license lucide-react v0.546.0 - ISC
 	*
@@ -14290,11 +14538,11 @@
 		"↔"
 	];
 	var BlockPalette = ({ vocabulary, selectedSlot, onStartDrag, onEndDrag, onQuickInsert, onAddVariable, onRemoveVariable, onAddConstant, onRemoveConstant, onAddPredicate, onRemovePredicate }) => {
-		const [newFormKind, setNewFormKind] = (0, import_react.useState)(null);
-		const [symInput, setSymInput] = (0, import_react.useState)("");
-		const [noteInput, setNoteInput] = (0, import_react.useState)("");
-		const [arityInput, setArityInput] = (0, import_react.useState)(1);
-		const [formError, setFormError] = (0, import_react.useState)(null);
+		const [newFormKind, setNewFormKind] = import_react.useState(null);
+		const [symInput, setSymInput] = import_react.useState("");
+		const [noteInput, setNoteInput] = import_react.useState("");
+		const [arityInput, setArityInput] = import_react.useState(1);
+		const [formError, setFormError] = import_react.useState(null);
 		const openCreator = (kind) => {
 			setNewFormKind(newFormKind === kind ? null : kind);
 			setSymInput("");
@@ -14330,44 +14578,44 @@
 		const termHighlighted = selectedSlot?.type === "term";
 		const qVarHighlighted = selectedSlot?.type === "quantifier-var";
 		const formulaHighlighted = selectedSlot?.type === "formula";
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
 			className: "flex h-full flex-col border-r border-slate-200 bg-white",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "border-b border-slate-200 px-4 py-3",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 					className: "text-sm font-semibold text-slate-900",
 					children: "Baustein-Vorrat"
 				})
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex-1 space-y-5 overflow-y-auto px-4 py-4",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "mb-2 flex items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 								className: "text-xs font-semibold text-slate-800",
 								children: "Individuenvariablen"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => openCreator("var"),
 								className: "inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), "Neu"]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "h-3 w-3" }), "Neu"]
 							})]
 						}),
-						newFormKind === "var" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						newFormKind === "var" && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 							onSubmit: handleCreateSubmit,
 							className: "mb-2.5 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "text",
 										maxLength: 3,
 										value: symInput,
 										onChange: (e) => setSymInput(e.target.value),
 										placeholder: "z.B. u, v",
 										className: "w-20 rounded border border-slate-300 bg-white px-2 py-1 font-logic text-xs text-slate-900 focus:border-blue-500 focus:outline-none"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "text",
 										value: noteInput,
 										onChange: (e) => setNoteInput(e.target.value),
@@ -14375,18 +14623,18 @@
 										className: "min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:border-blue-500 focus:outline-none"
 									})]
 								}),
-								formError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-[11px] text-red-600",
 									children: formError
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex justify-end gap-1.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => setNewFormKind(null),
 										className: "rounded px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-200",
 										children: "Abbrechen"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "submit",
 										className: "rounded bg-blue-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-800",
 										children: "Anlegen"
@@ -14394,7 +14642,7 @@
 								})
 							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "flex flex-wrap gap-2.5",
 							children: vocabulary.variables.map((v) => {
 								const payload = {
@@ -14403,9 +14651,9 @@
 									symbol: v.symbol
 								};
 								const isRemovable = vocabulary.variables.length > 1;
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "group relative flex flex-col items-center pb-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										draggable: true,
 										onDragStart: (e) => attachDrag(e, payload),
@@ -14415,16 +14663,16 @@
 										className: `relative flex h-9 w-9 items-center justify-center rounded-full border-2 font-logic text-sm font-semibold transition-transform hover:-translate-y-0.5 cursor-grab active:cursor-grabbing ${termHighlighted || qVarHighlighted ? "border-blue-600 bg-blue-50 text-blue-900 ring-2 ring-blue-200" : "border-blue-500/80 bg-white text-slate-900 shadow-xs"}`,
 										children: [
 											v.symbol,
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
 												className: "pointer-events-none absolute -bottom-2.5 left-1/2 h-2.5 w-0.5 -translate-x-1/2 bg-blue-600"
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												"aria-hidden": "true",
 												className: "pointer-events-none absolute -bottom-3 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-blue-600 bg-white"
 											})
 										]
-									}), isRemovable && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									}), isRemovable && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: (e) => {
 											e.stopPropagation();
@@ -14432,41 +14680,41 @@
 										},
 										"aria-label": `Variable ${v.symbol} entfernen`,
 										className: "absolute -top-1 -right-1 hidden h-4 w-4 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 hover:text-red-600 group-hover:flex",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 									})]
 								}, v.symbol);
 							})
 						})
 					] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "border-t border-slate-100 pt-4",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "mb-2 flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 									className: "text-xs font-semibold text-slate-800",
 									children: "Individuenkonstanten"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => openCreator("const"),
 									className: "inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), "Neu"]
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "h-3 w-3" }), "Neu"]
 								})]
 							}),
-							newFormKind === "const" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+							newFormKind === "const" && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 								onSubmit: handleCreateSubmit,
 								className: "mb-2.5 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 											type: "text",
 											maxLength: 3,
 											value: symInput,
 											onChange: (e) => setSymInput(e.target.value),
 											placeholder: "z.B. d, s",
 											className: "w-20 rounded border border-slate-300 bg-white px-2 py-1 font-logic text-xs text-slate-900 focus:border-blue-500 focus:outline-none"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 											type: "text",
 											value: noteInput,
 											onChange: (e) => setNoteInput(e.target.value),
@@ -14474,18 +14722,18 @@
 											className: "min-w-0 flex-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:border-blue-500 focus:outline-none"
 										})]
 									}),
-									formError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-[11px] text-red-600",
 										children: formError
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex justify-end gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setNewFormKind(null),
 											className: "rounded px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-200",
 											children: "Abbrechen"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "submit",
 											className: "rounded bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-900",
 											children: "Anlegen"
@@ -14493,7 +14741,7 @@
 									})
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "flex flex-wrap gap-2.5",
 								children: vocabulary.constants.map((c) => {
 									const payload = {
@@ -14502,9 +14750,9 @@
 										symbol: c.symbol
 									};
 									const isRemovable = vocabulary.constants.length > 1;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "group relative flex flex-col items-center",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
 											draggable: true,
 											onDragStart: (e) => attachDrag(e, payload),
@@ -14512,11 +14760,11 @@
 											onClick: () => onQuickInsert(payload),
 											title: c.meaning ? `${c.symbol}: ${c.meaning}` : `Konstante ${c.symbol}`,
 											className: `relative flex h-9 w-9 items-center justify-center rounded-full border-2 font-logic text-sm font-semibold transition-transform hover:-translate-y-0.5 cursor-grab active:cursor-grabbing ${termHighlighted ? "border-slate-700 bg-slate-100 text-slate-950 ring-2 ring-slate-300" : "border-slate-700 bg-slate-800 text-white shadow-xs"}`,
-											children: [c.symbol, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Anchor, {
+											children: [c.symbol, /* @__PURE__ */ import_jsx_runtime.jsx(Anchor, {
 												"aria-hidden": "true",
 												className: `absolute bottom-0.5 right-0.5 h-2.5 w-2.5 ${termHighlighted ? "text-slate-500" : "text-slate-400"}`
 											})]
-										}), isRemovable && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										}), isRemovable && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: (e) => {
 												e.stopPropagation();
@@ -14524,22 +14772,22 @@
 											},
 											"aria-label": `Konstante ${c.symbol} entfernen`,
 											className: "absolute -top-1 -right-1 hidden h-4 w-4 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 hover:text-red-600 group-hover:flex",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 										})]
 									}, c.symbol);
 								})
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "border-t border-slate-100 pt-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "mb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 								className: "text-xs font-semibold text-slate-800",
 								children: "Quantoren"
 							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "grid grid-cols-2 gap-2",
 							children: ["∀", "∃"].map((q) => {
 								const payload = {
@@ -14548,21 +14796,21 @@
 									quantifier: q,
 									variable: defaultVar
 								};
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									draggable: true,
 									onDragStart: (e) => attachDrag(e, payload),
 									onDragEnd: onEndDrag,
 									onClick: () => onQuickInsert(payload),
 									className: `flex items-center justify-between rounded-lg border-2 px-3 py-2 text-left text-xs font-semibold transition-transform hover:-translate-y-0.5 cursor-grab active:cursor-grabbing ${formulaHighlighted ? "border-blue-600 bg-blue-50 text-blue-900 ring-2 ring-blue-200" : q === "∀" ? "border-blue-600/80 bg-blue-50/70 text-blue-900" : "border-emerald-600/80 bg-emerald-50/70 text-emerald-900"}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "font-logic text-sm",
 										children: [
 											q,
 											defaultVar,
 											" α"
 										]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "text-[10px] font-medium opacity-80",
 										children: q === "∀" ? "All" : "Existenz"
 									})]
@@ -14570,17 +14818,17 @@
 							})
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "border-t border-slate-100 pt-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "mb-2",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 								className: "text-xs font-semibold text-slate-800",
 								children: "Junktoren"
 							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "grid grid-cols-2 gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								draggable: true,
 								onDragStart: (e) => attachDrag(e, {
@@ -14595,7 +14843,7 @@
 									op: "¬"
 								}),
 								className: `flex items-center justify-center rounded-lg border px-2.5 py-2 text-xs font-medium transition-transform hover:-translate-y-0.5 cursor-grab active:cursor-grabbing ${formulaHighlighted ? "border-blue-500 bg-blue-50/60 text-slate-900 ring-2 ring-blue-200" : "border-slate-300 bg-slate-100/80 text-slate-800"}`,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "font-logic font-semibold",
 									children: "¬ α"
 								})
@@ -14605,14 +14853,14 @@
 									itemType: "binary",
 									op
 								};
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									draggable: true,
 									onDragStart: (e) => attachDrag(e, payload),
 									onDragEnd: onEndDrag,
 									onClick: () => onQuickInsert(payload),
 									className: `flex items-center justify-center rounded-lg border px-2.5 py-2 text-xs font-medium transition-transform hover:-translate-y-0.5 cursor-grab active:cursor-grabbing ${formulaHighlighted ? "border-blue-500 bg-blue-50/60 text-slate-900 ring-2 ring-blue-200" : "border-slate-300 bg-slate-100/80 text-slate-800"}`,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "font-logic font-semibold",
 										children: [
 											"(α ",
@@ -14624,37 +14872,37 @@
 							})]
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
 						className: "border-t border-slate-100 pt-4",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "mb-2 flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 									className: "text-xs font-semibold text-slate-800",
 									children: "Prädikatsbuchstaben"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => openCreator("pred"),
 									className: "inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3 w-3" }), "Neu"]
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "h-3 w-3" }), "Neu"]
 								})]
 							}),
-							newFormKind === "pred" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+							newFormKind === "pred" && /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 								onSubmit: handleCreateSubmit,
 								className: "mb-2.5 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 											type: "text",
 											maxLength: 2,
 											value: symInput,
 											onChange: (e) => setSymInput(e.target.value),
 											placeholder: "z.B. T, Z",
 											className: "w-16 rounded border border-slate-300 bg-white px-2 py-1 font-logic text-xs text-slate-900 focus:border-blue-500 focus:outline-none"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										}), /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 											className: "flex items-center gap-1.5 text-[11px] text-slate-700",
-											children: ["Stelligkeit:", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+											children: ["Stelligkeit:", /* @__PURE__ */ import_jsx_runtime.jsx("select", {
 												value: arityInput,
 												onChange: (e) => setArityInput(Number(e.target.value)),
 												className: "rounded border border-slate-300 bg-white px-1.5 py-1 text-xs font-semibold text-slate-900",
@@ -14664,32 +14912,32 @@
 													3,
 													4,
 													5
-												].map((n) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+												].map((n) => /* @__PURE__ */ import_jsx_runtime.jsxs("option", {
 													value: n,
 													children: [n, "-stellig"]
 												}, n))
 											})]
 										})]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 										type: "text",
 										value: noteInput,
 										onChange: (e) => setNoteInput(e.target.value),
 										placeholder: "Bedeutung (z.B. x liegt zwischen y und z)",
 										className: "w-full rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:border-blue-500 focus:outline-none"
 									}),
-									formError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									formError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-[11px] text-red-600",
 										children: formError
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex justify-end gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setNewFormKind(null),
 											className: "rounded px-2 py-1 text-[11px] text-slate-600 hover:bg-slate-200",
 											children: "Abbrechen"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "submit",
 											className: "rounded bg-teal-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-teal-800",
 											children: "Anlegen"
@@ -14697,7 +14945,7 @@
 									})
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "flex flex-wrap gap-2",
 								children: vocabulary.predicates.map((p) => {
 									const payload = {
@@ -14707,9 +14955,9 @@
 										arity: p.arity
 									};
 									const isRemovable = vocabulary.predicates.length > 1;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "group relative",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
 											draggable: true,
 											onDragStart: (e) => attachDrag(e, payload),
@@ -14717,14 +14965,14 @@
 											onClick: () => onQuickInsert(payload),
 											title: p.template ? `${p.symbol} (${p.arity}-stellig): ${p.template}` : `${p.symbol} (${p.arity}-stellig)`,
 											className: `flex items-center gap-1.5 rounded-lg border border-teal-800/30 px-2.5 py-1.5 text-xs font-semibold transition-transform hover:-translate-y-0.5 cursor-grab active:cursor-grabbing ${formulaHighlighted ? "bg-teal-700 text-white ring-2 ring-blue-400" : "bg-teal-700 text-white shadow-xs hover:bg-teal-800"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "font-logic text-sm",
 												children: p.symbol
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: "flex items-center gap-1",
-												children: Array.from({ length: p.arity }).map((_, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "inline-block h-3.5 w-3.5 rounded-full border border-teal-200/80 bg-teal-900/40" }, idx))
+												children: Array.from({ length: p.arity }).map((_, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "inline-block h-3.5 w-3.5 rounded-full border border-teal-200/80 bg-teal-900/40" }, idx))
 											})]
-										}), isRemovable && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										}), isRemovable && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: (e) => {
 												e.stopPropagation();
@@ -14732,7 +14980,7 @@
 											},
 											"aria-label": `Prädikat ${p.symbol} entfernen`,
 											className: "absolute -top-1.5 -right-1 hidden h-4 w-4 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 hover:text-red-600 group-hover:flex",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 										})]
 									}, p.symbol);
 								})
@@ -14751,7 +14999,7 @@
 		"↔"
 	];
 	var BlockRenderer = ({ node, analysis, vocabulary, isRoot = false, activeDrag, selectedSlot, hoveredBinderId, highlightedNodeIds, pulsedNodeId, openQVarPickerId, onToggleQVarPicker, onSelectSlot, onHoverBinder, onDropOnFormula, onDropOnTerm, onDropOnQuantifierVar, onDeleteNode, onUnwrapNode, onUpdateQuantifier, onUpdateBinaryOp, onClearTerm }) => {
-		const [dragOverId, setDragOverId] = (0, import_react.useState)(null);
+		const [dragOverId, setDragOverId] = import_react.useState(null);
 		const openQVarPicker = node.kind === "quantifier" && openQVarPickerId === node.id;
 		const isHighlightedByStep = highlightedNodeIds.has(node.id);
 		const isPulsed = pulsedNodeId === node.id;
@@ -14767,7 +15015,7 @@
 		if (node.kind === "formula-hole") {
 			const isSelected = selectedSlot?.type === "formula" && selectedSlot.nodeId === node.id;
 			const canDrop = acceptsFormulaDrop(activeDrag);
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				type: "button",
 				"data-block-id": node.id,
 				onClick: (e) => {
@@ -14794,7 +15042,7 @@
 				},
 				title: "Satz-Sockel: Prädikat, Junktor oder Quantor einsetzen",
 				className: `inline-flex h-8 min-w-[44px] items-center justify-center gap-1 rounded-md border-[1.5px] border-dashed px-2.5 text-xs font-medium transition-all ${dragOverId === node.id ? "border-blue-600 bg-blue-100 text-blue-900 scale-105" : isSelected ? "border-blue-600 bg-blue-50 text-blue-900 ring-2 ring-blue-200" : canDrop ? "border-blue-400 bg-blue-50/60 text-blue-800" : "border-slate-300 bg-slate-100/80 text-slate-500 hover:border-slate-400 hover:bg-slate-100"}`,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "font-logic text-sm font-semibold",
 					children: node.placeholder
 				})
@@ -14804,7 +15052,7 @@
 			const hasFree = analysis.nodeHasFreeVar[node.id] ?? false;
 			const freeNames = analysis.nodeFreeVarNames[node.id] ?? [];
 			const canDropWrap = acceptsFormulaDrop(activeDrag);
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"data-block-id": node.id,
 				onDragOver: (e) => {
 					if (canDropWrap) {
@@ -14823,13 +15071,13 @@
 				},
 				className: `group/atom relative inline-flex items-center gap-1 rounded-md px-2 py-1 transition-all ${hasFree ? "free-block-highlight border-2 border-dashed border-red-600 bg-rose-50/95 text-slate-900" : "border border-teal-800/30 bg-teal-700 text-white"} ${isHighlightedByStep ? "ring-3 ring-amber-400" : ""} ${isPulsed ? "ring-4 ring-red-500/80 scale-[1.04]" : ""} ${dragOverId === node.id ? "ring-2 ring-blue-500" : ""}`,
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: `font-logic text-sm font-bold tracking-tight select-none ${hasFree ? "text-red-900" : "text-white"}`,
 						children: node.predicate
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "flex items-center gap-1",
-						children: node.args.map((term, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TermSlot, {
+						children: node.args.map((term, idx) => /* @__PURE__ */ import_jsx_runtime.jsx(TermSlot, {
 							atomId: node.id,
 							term,
 							termIndex: idx,
@@ -14846,12 +15094,12 @@
 							parseDragPayload
 						}, term.id))
 					}),
-					hasFree && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					hasFree && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 						title: `Freie Variable(n) in diesem Block: ${freeNames.join(", ")}`,
 						className: "ml-0.5 inline-flex items-center gap-0.5 rounded bg-red-100 px-1 py-0.5 text-[10px] font-bold text-red-800 whitespace-nowrap",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-2.5 w-2.5 text-red-600" }), "frei"]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-2.5 w-2.5 text-red-600" }), "frei"]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -14859,14 +15107,14 @@
 						},
 						title: "Prädikat entfernen",
 						className: "absolute -top-2.5 -right-2 z-40 hidden h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-xs hover:border-red-400 hover:bg-red-50 hover:text-red-700 group-hover/atom:inline-flex",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 					})
 				]
 			});
 		}
 		if (node.kind === "unary") {
 			const hasFree = analysis.nodeHasFreeVar[node.id] ?? false;
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"data-block-id": node.id,
 				onDragOver: (e) => {
 					if (acceptsFormulaDrop(activeDrag)) {
@@ -14885,11 +15133,11 @@
 				},
 				className: `group/un relative inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 transition-all ${hasFree ? "border-red-300/90 bg-rose-50/40" : "border-slate-300/90 bg-slate-100/60"} ${isHighlightedByStep ? "ring-3 ring-amber-400" : ""} ${dragOverId === node.id ? "ring-2 ring-blue-500" : ""}`,
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "font-logic text-base font-bold text-slate-800 select-none",
 						children: "¬"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockRenderer, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(BlockRenderer, {
 						node: node.operand,
 						analysis,
 						vocabulary,
@@ -14911,9 +15159,9 @@
 						onUpdateBinaryOp,
 						onClearTerm
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "absolute -top-2.5 -right-2 z-40 hidden items-center gap-0.5 group-hover/un:flex",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: (e) => {
 								e.stopPropagation();
@@ -14921,8 +15169,8 @@
 							},
 							title: "Negation abstreifen",
 							className: "inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-xs hover:bg-slate-100",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Unlink, { className: "h-2.5 w-2.5" })
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Unlink, { className: "h-2.5 w-2.5" })
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: (e) => {
 								e.stopPropagation();
@@ -14930,7 +15178,7 @@
 							},
 							title: "Block entfernen",
 							className: "inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-xs hover:border-red-400 hover:bg-red-50 hover:text-red-700",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 						})]
 					})
 				]
@@ -14941,7 +15189,7 @@
 				const next = BINARY_CYCLE[(BINARY_CYCLE.indexOf(node.op) + 1) % BINARY_CYCLE.length];
 				onUpdateBinaryOp(node.id, next);
 			};
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				"data-block-id": node.id,
 				onDragOver: (e) => {
 					if (acceptsFormulaDrop(activeDrag)) {
@@ -14960,12 +15208,12 @@
 				},
 				className: `group/bin relative inline-flex items-center gap-1 rounded-md border border-slate-300/80 bg-slate-50/50 px-1.5 py-0.5 transition-all hover:border-slate-400 ${isHighlightedByStep ? "ring-3 ring-amber-400" : ""} ${dragOverId === node.id ? "ring-2 ring-blue-500" : ""}`,
 				children: [
-					!isRoot && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					!isRoot && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						"aria-hidden": "true",
 						className: "font-logic text-base font-semibold text-slate-500 select-none",
 						children: "("
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockRenderer, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(BlockRenderer, {
 						node: node.left,
 						analysis,
 						vocabulary,
@@ -14987,7 +15235,7 @@
 						onUpdateBinaryOp,
 						onClearTerm
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -14997,7 +15245,7 @@
 						className: "inline-flex h-7 min-w-6 items-center justify-center rounded px-1 font-logic text-base font-bold text-slate-800 transition-colors hover:bg-blue-100 hover:text-blue-800",
 						children: node.op
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockRenderer, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(BlockRenderer, {
 						node: node.right,
 						analysis,
 						vocabulary,
@@ -15019,12 +15267,12 @@
 						onUpdateBinaryOp,
 						onClearTerm
 					}),
-					!isRoot && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					!isRoot && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						"aria-hidden": "true",
 						className: "font-logic text-base font-semibold text-slate-500 select-none",
 						children: ")"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -15032,7 +15280,7 @@
 						},
 						title: "Junktor-Block entfernen",
 						className: "absolute -top-2.5 -right-2 z-40 hidden h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-xs hover:border-red-400 hover:bg-red-50 hover:text-red-700 group-hover/bin:inline-flex",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 					})
 				]
 			});
@@ -15042,7 +15290,7 @@
 		const isHovered = hoveredBinderId === node.id;
 		const isQVarSelected = selectedSlot?.type === "quantifier-var" && selectedSlot.nodeId === node.id;
 		const shadowTip = binder && binder.shadowsIndex !== null ? ` · Überschattet #${binder.shadowsIndex}` : "";
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			"data-block-id": node.id,
 			"data-quantifier-block": node.id,
 			onMouseEnter: (e) => {
@@ -15074,9 +15322,9 @@
 			},
 			className: `group/q relative inline-flex items-center gap-1 rounded-lg border-[1.5px] px-1.5 py-1 transition-all ${isHovered ? "ring-2 ring-offset-1" : ""} ${isHighlightedByStep ? "ring-3 ring-amber-400" : ""} ${dragOverId === node.id ? "ring-2 ring-blue-500" : ""}`,
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-0.5",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -15086,9 +15334,9 @@
 						style: { color: color?.text ?? "#1E40AF" },
 						className: "inline-flex h-7 items-center justify-center rounded px-0.5 font-logic text-base font-bold transition-colors hover:bg-white/90",
 						children: node.quantifier
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "relative",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							"data-quantifier-port": node.id,
 							onClick: (e) => {
@@ -15123,11 +15371,11 @@
 							},
 							className: `relative flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] bg-white font-logic text-xs font-bold transition-transform hover:scale-105 ${isQVarSelected ? "ring-2 ring-blue-400" : ""}`,
 							children: node.variable
-						}), openQVarPicker && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), openQVarPicker && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							"data-qvar-picker": "true",
 							onClick: (e) => e.stopPropagation(),
 							className: "absolute top-8 left-0 z-50 flex gap-1 rounded-lg border border-slate-200 bg-white p-1.5 shadow-lg",
-							children: vocabulary.variables.map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							children: vocabulary.variables.map((v) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => {
 									onUpdateQuantifier(node.id, { variable: v.symbol });
@@ -15140,7 +15388,7 @@
 						})]
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockRenderer, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(BlockRenderer, {
 					node: node.body,
 					analysis,
 					vocabulary,
@@ -15162,9 +15410,9 @@
 					onUpdateBinaryOp,
 					onClearTerm
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "absolute -top-2.5 right-1 z-40 hidden items-center gap-0.5 group-hover/q:flex",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -15172,8 +15420,8 @@
 						},
 						title: "Quantor abstreifen (Inneres behalten)",
 						className: "inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-xs hover:bg-slate-100 hover:text-slate-900",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, { className: "h-2.5 w-2.5" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ArrowUpRight, { className: "h-2.5 w-2.5" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -15181,18 +15429,18 @@
 						},
 						title: "Quantor-Block entfernen",
 						className: "inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 shadow-xs hover:border-red-400 hover:bg-red-50 hover:text-red-700",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-2.5 w-2.5" })
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-2.5 w-2.5" })
 					})]
 				})
 			]
 		});
 	};
 	var TermSlot = ({ atomId, term, termIndex, analysis, parentHasFree, activeDrag, selectedSlot, hoveredBinderId, onSelectSlot, onHoverBinder, onDropOnTerm, onClearTerm, acceptsTermDrop, parseDragPayload }) => {
-		const [isOver, setIsOver] = (0, import_react.useState)(false);
+		const [isOver, setIsOver] = import_react.useState(false);
 		const isSelected = selectedSlot?.type === "term" && selectedSlot.nodeId === atomId && selectedSlot.termIndex === termIndex;
 		if (term.kind === "term-hole") {
 			const canDrop = acceptsTermDrop(activeDrag);
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				type: "button",
 				onClick: (e) => {
 					e.stopPropagation();
@@ -15222,7 +15470,7 @@
 				children: "□"
 			});
 		}
-		if (term.kind === "constant") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		if (term.kind === "constant") return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 			type: "button",
 			onClick: (e) => {
 				e.stopPropagation();
@@ -15254,7 +15502,7 @@
 			},
 			title: `Individuenkonstante „${term.symbol}“ (kein Bindungsstiel · Rechtsklick zum Leeren)`,
 			className: `relative flex h-6 w-6 items-center justify-center rounded-full border border-slate-600 bg-slate-900 font-logic text-xs font-bold text-white transition-transform hover:scale-105 ${isSelected || isOver ? "ring-2 ring-blue-400" : ""}`,
-			children: [term.symbol, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Anchor, {
+			children: [term.symbol, /* @__PURE__ */ import_jsx_runtime.jsx(Anchor, {
 				"aria-hidden": "true",
 				className: "absolute right-0 bottom-0 h-2 w-2 text-slate-400"
 			})]
@@ -15262,7 +15510,7 @@
 		const ta = analysis.termById[term.id];
 		const isBound = ta?.status === "bound" && ta.color && ta.binderId;
 		const isHovered = isBound && hoveredBinderId === ta.binderId;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+		return /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 			type: "button",
 			"data-var-port": term.id,
 			onMouseEnter: (e) => {
@@ -15317,13 +15565,13 @@
 	};
 	// src/components/BindingWireOverlay.tsx
 	var BindingWireOverlay = ({ containerRef, ast, analysis, zoom, hoveredBinderId }) => {
-		const [routes, setRoutes] = (0, import_react.useState)([]);
-		const [freeStubs, setFreeStubs] = (0, import_react.useState)([]);
-		const [svgSize, setSvgSize] = (0, import_react.useState)({
+		const [routes, setRoutes] = import_react.useState([]);
+		const [freeStubs, setFreeStubs] = import_react.useState([]);
+		const [svgSize, setSvgSize] = import_react.useState({
 			width: 800,
 			height: 240
 		});
-		const measurePositions = (0, import_react.useCallback)(() => {
+		const measurePositions = import_react.useCallback(() => {
 			const container = containerRef.current;
 			if (!container) return;
 			const cRect = container.getBoundingClientRect();
@@ -15435,11 +15683,11 @@
 			analysis,
 			zoom
 		]);
-		(0, import_react.useLayoutEffect)(() => {
+		import_react.useLayoutEffect(() => {
 			const frame = requestAnimationFrame(measurePositions);
 			return () => cancelAnimationFrame(frame);
 		}, [measurePositions, ast]);
-		(0, import_react.useEffect)(() => {
+		import_react.useEffect(() => {
 			const container = containerRef.current;
 			if (!container) return;
 			const ro = new ResizeObserver(() => {
@@ -15464,7 +15712,7 @@
 			parts.push(`L ${x} ${yEnd}`);
 			return parts.join(" ");
 		};
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("svg", {
 			width: svgSize.width,
 			height: svgSize.height,
 			className: "pointer-events-none absolute top-0 left-0 z-30 overflow-visible",
@@ -15476,13 +15724,13 @@
 					const strokeWidth = isHighlighted ? 2.6 : 1.75;
 					const opacity = isDimmed ? .2 : .95;
 					const railPath = `M ${route.railStartX} ${route.railY} L ${route.railEndX} ${route.railY}`;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
 						style: {
 							opacity,
 							transition: "opacity 140ms ease"
 						},
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 								d: railPath,
 								fill: "none",
 								stroke: "white",
@@ -15490,7 +15738,7 @@
 								strokeWidth: strokeWidth + 2,
 								strokeLinecap: "round"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 								d: railPath,
 								fill: "none",
 								stroke: route.colorHex,
@@ -15498,7 +15746,7 @@
 								strokeLinecap: "round",
 								strokeDasharray: route.isVacuous ? "4 3" : void 0
 							}),
-							route.isVacuous && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+							route.isVacuous && /* @__PURE__ */ import_jsx_runtime.jsx("line", {
 								x1: route.railEndX,
 								y1: route.railY - 4,
 								x2: route.railEndX,
@@ -15516,13 +15764,13 @@
 					const strokeWidth = isHighlighted ? 2.6 : 1.75;
 					const opacity = isDimmed ? .2 : .95;
 					const qStemPath = buildVerticalPathWithHops(route.quantifierPort.x, route.quantifierPort.y, route.railY, route.binderId);
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+					return /* @__PURE__ */ import_jsx_runtime.jsxs("g", {
 						style: {
 							opacity,
 							transition: "opacity 140ms ease"
 						},
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 								d: qStemPath,
 								fill: "none",
 								stroke: "white",
@@ -15530,7 +15778,7 @@
 								strokeWidth: strokeWidth + 1.8,
 								strokeLinecap: "butt"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 								d: qStemPath,
 								fill: "none",
 								stroke: route.colorHex,
@@ -15538,7 +15786,7 @@
 								strokeLinecap: "butt",
 								strokeDasharray: route.isVacuous ? "4 3" : void 0
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 								cx: route.quantifierPort.x,
 								cy: route.railY,
 								r: isHighlighted ? 3.5 : 2.7,
@@ -15546,8 +15794,8 @@
 							}),
 							route.varConnections.map((vc) => {
 								const dropPath = buildVerticalPathWithHops(vc.x, vc.y, route.railY, route.binderId);
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+								return /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 										d: dropPath,
 										fill: "none",
 										stroke: "white",
@@ -15555,14 +15803,14 @@
 										strokeWidth: strokeWidth + 1.8,
 										strokeLinecap: "butt"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("path", {
 										d: dropPath,
 										fill: "none",
 										stroke: route.colorHex,
 										strokeWidth,
 										strokeLinecap: "butt"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 										cx: vc.x,
 										cy: route.railY,
 										r: isHighlighted ? 3.8 : 2.8,
@@ -15575,8 +15823,8 @@
 						]
 					}, `stems-${route.binderId}`);
 				}),
-				freeStubs.map((stub) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+				freeStubs.map((stub) => /* @__PURE__ */ import_jsx_runtime.jsxs("g", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: stub.x,
 						y1: stub.yStart,
 						x2: stub.x,
@@ -15586,7 +15834,7 @@
 						strokeWidth: 3.8,
 						strokeLinecap: "butt"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("line", {
 						x1: stub.x,
 						y1: stub.yStart,
 						x2: stub.x,
@@ -15596,7 +15844,7 @@
 						strokeDasharray: "4 3",
 						strokeLinecap: "butt"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("circle", {
 						cx: stub.x,
 						cy: stub.yEnd + 3,
 						r: 3.5,
@@ -15609,11 +15857,11 @@
 		});
 	};
 	// src/components/BlockStage.tsx
-	var BlockStage = ({ sentences, activeSentenceId, vocabulary, activeDrag, selectedSlot, hoveredBinderId, highlightedNodeIds, pulsedNodeId, canUndo, canRedo, toastMessage, onUndo, onRedo, onResetCanvas, onSelectSentence, onAddSentence, onDuplicateSentence, onRemoveSentence, onSelectSlot, onHoverBinder, onDropOnFormula, onDropOnTerm, onDropOnQuantifierVar, onDeleteNode, onUnwrapNode, onUpdateQuantifier, onUpdateBinaryOp, onClearTerm }) => {
-		const [zoom, setZoom] = (0, import_react.useState)(1);
-		const [canvasDragOver, setCanvasDragOver] = (0, import_react.useState)(false);
-		const [openQVarPickerId, setOpenQVarPickerId] = (0, import_react.useState)(null);
-		(0, import_react.useEffect)(() => {
+	var BlockStage = ({ sentences, activeSentenceId, vocabulary, activeDrag, selectedSlot, hoveredBinderId, highlightedNodeIds, pulsedNodeId, canUndo, canRedo, toastMessage, levelMode, solvedCount, totalChallenges, levelTitle, onToggleLevelMode, onUndo, onRedo, onResetCanvas, onSelectSentence, onAddSentence, onDuplicateSentence, onRemoveSentence, onSelectSlot, onHoverBinder, onDropOnFormula, onDropOnTerm, onDropOnQuantifierVar, onDeleteNode, onUnwrapNode, onUpdateQuantifier, onUpdateBinaryOp, onClearTerm }) => {
+		const [zoom, setZoom] = import_react.useState(1);
+		const [canvasDragOver, setCanvasDragOver] = import_react.useState(false);
+		const [openQVarPickerId, setOpenQVarPickerId] = import_react.useState(null);
+		import_react.useEffect(() => {
 			if (!openQVarPickerId) return;
 			const handlePointerDown = (e) => {
 				const target = e.target;
@@ -15658,32 +15906,32 @@
 			} catch {}
 			return activeDrag;
 		};
-		const acceptsNewSentenceDrop = (p) => p !== null && (p.itemType === "predicate" || p.itemType === "unary" || p.itemType === "binary" || p.itemType === "quantifier");
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		const acceptsNewSentenceDrop = (p) => !levelMode && p !== null && (p.itemType === "predicate" || p.itemType === "unary" || p.itemType === "binary" || p.itemType === "quantifier");
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "relative flex h-full min-h-0 flex-col bg-slate-50",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "flex min-w-0 flex-1 items-center gap-4",
-						children: analysis ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						children: analysis ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "text-[11px] font-medium text-slate-500",
 								children: [
-									sentences.length > 1 ? `Satz ${resolvedIdx + 1} · ` : "",
+									levelMode && levelTitle ? `${levelTitle} · ` : sentences.length > 1 ? `Satz ${resolvedIdx + 1} · ` : "",
 									"Hauptzeichen:",
 									" ",
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "font-semibold text-slate-800",
 										children: analysis.mainConnective
 									})
 								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "mt-0.5 flex flex-wrap items-baseline font-logic text-lg font-medium tracking-tight text-slate-900",
 								children: analysis.formulaTokens.map((tok, i) => {
 									const isHovered = tok.binderId && hoveredBinderId === tok.binderId;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										onMouseEnter: () => {
 											if (tok.binderId) onHoverBinder(tok.binderId);
 										},
@@ -15696,102 +15944,120 @@
 									}, i);
 								})
 							})]
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "text-[11px] font-medium text-slate-500",
 								children: "Arbeitsfläche"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "mt-0.5 text-sm font-medium text-slate-500",
 								children: "Noch kein Satz — Baustein auf die Fläche ziehen oder „Neuer Satz“ klicken"
 							})]
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2.5 shrink-0",
 						children: [
-							statusConfig && StatusIcon && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							statusConfig && StatusIcon && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: `flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs ${statusConfig.cls}`,
 								title: statusConfig.detail,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatusIcon, { className: `h-4 w-4 shrink-0 ${statusConfig.iconCls}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(StatusIcon, { className: `h-4 w-4 shrink-0 ${statusConfig.iconCls}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "font-semibold whitespace-nowrap",
 									children: statusConfig.label
 								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1",
 								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: onUndo,
 										disabled: !canUndo,
 										title: "Rückgängig",
 										className: "rounded p-1.5 text-slate-700 hover:bg-white disabled:opacity-35",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "h-3.5 w-3.5" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Undo2, { className: "h-3.5 w-3.5" })
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: onRedo,
 										disabled: !canRedo,
 										title: "Wiederholen",
 										className: "rounded p-1.5 text-slate-700 hover:bg-white disabled:opacity-35",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Redo2, { className: "h-3.5 w-3.5" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Redo2, { className: "h-3.5 w-3.5" })
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: "mx-1 h-4 w-px bg-slate-200",
 										"aria-hidden": "true"
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => setZoom((z) => Math.max(.65, Number((z - .1).toFixed(2)))),
 										title: "Verkleinern",
 										className: "rounded p-1.5 text-slate-700 hover:bg-white",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomOut, { className: "h-3.5 w-3.5" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(ZoomOut, { className: "h-3.5 w-3.5" })
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "w-10 text-center font-logic text-[11px] font-semibold text-slate-700",
 										children: [Math.round(zoom * 100), "%"]
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => setZoom((z) => Math.min(1.4, Number((z + .1).toFixed(2)))),
 										title: "Vergrößern",
 										className: "rounded p-1.5 text-slate-700 hover:bg-white",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ZoomIn, { className: "h-3.5 w-3.5" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(ZoomIn, { className: "h-3.5 w-3.5" })
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										onClick: () => setZoom(1),
 										title: "Zoom zurücksetzen (100%)",
 										className: "rounded p-1.5 text-slate-700 hover:bg-white",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Maximize2, { className: "h-3.5 w-3.5" })
+										children: /* @__PURE__ */ import_jsx_runtime.jsx(Maximize2, { className: "h-3.5 w-3.5" })
 									})
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							!levelMode && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => onAddSentence(),
 								title: "Neuen Satz zur Arbeitsfläche hinzufügen",
 								className: "inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), "Neuer Satz"]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "h-3.5 w-3.5" }), "Neuer Satz"]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: onResetCanvas,
-								title: "Baufläche auf einen leeren Entwurf zurücksetzen",
+								title: levelMode ? "Entwurf für dieses Level leeren" : "Baufläche auf einen leeren Entwurf zurücksetzen",
 								className: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100 whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5 text-slate-600" }), "Leeren"]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5 text-slate-600" }), "Leeren"]
 							}),
-							typeof window !== "undefined" && window.location.protocol !== "file:" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: onToggleLevelMode,
+								title: "Formalisierungs-Challenges im Level-Modus starten oder beenden",
+								className: `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${levelMode ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"}`,
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: `h-3.5 w-3.5 ${levelMode ? "text-amber-700" : "text-amber-600"}` }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Level-Modus" }),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: `font-logic text-[11px] ${levelMode ? "text-amber-800" : "text-slate-500"}`,
+										children: [
+											solvedCount,
+											"/",
+											totalChallenges
+										]
+									})
+								]
+							}),
+							typeof window !== "undefined" && window.location.protocol !== "file:" && /* @__PURE__ */ import_jsx_runtime.jsxs("a", {
 								href: "/praedikatenlogik-studio.html",
 								download: "praedikatenlogik-studio.html",
 								title: "Als eigenständige Einzel-HTML-Datei herunterladen (läuft ohne Server)",
 								className: "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100 whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 text-slate-600" }), "HTML"]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Download, { className: "h-3.5 w-3.5 text-slate-600" }), "HTML"]
 							})
 						]
 					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					onClick: () => onSelectSlot(null),
 					onDragOver: (e) => {
 						if (acceptsNewSentenceDrop(activeDrag)) {
@@ -15808,17 +16074,18 @@
 						if (payload && acceptsNewSentenceDrop(payload)) onAddSentence(payload);
 					},
 					className: "dot-grid-canvas relative flex-1 overflow-auto p-7",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						style: {
 							transform: `scale(${zoom})`,
 							transformOrigin: "top left"
 						},
 						className: "inline-flex min-w-full flex-col items-start gap-5 pb-12 pr-12",
-						children: [sentences.map((sentence, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SentenceRow, {
+						children: [sentences.map((sentence, index) => /* @__PURE__ */ import_jsx_runtime.jsx(SentenceRow, {
 							sentence,
 							index,
 							totalCount: sentences.length,
 							isActive: sentence.id === activeSentenceId,
+							isLevelMode: levelMode,
 							vocabulary,
 							activeDrag,
 							selectedSlot,
@@ -15847,7 +16114,7 @@
 							onUpdateQuantifier: (quantifierId, updates) => onUpdateQuantifier(sentence.id, quantifierId, updates),
 							onUpdateBinaryOp: (binaryId, op) => onUpdateBinaryOp(sentence.id, binaryId, op),
 							onClearTerm: (atomId, termIndex) => onClearTerm(sentence.id, atomId, termIndex)
-						}, sentence.id)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						}, sentence.id)), !levelMode && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: (e) => {
 								e.stopPropagation();
@@ -15869,15 +16136,15 @@
 								if (payload && acceptsNewSentenceDrop(payload)) onAddSentence(payload);
 							},
 							className: `inline-flex items-center gap-2 rounded-xl border-2 border-dashed px-4 py-2.5 text-xs font-semibold transition-colors ${canvasDragOver ? "border-blue-600 bg-blue-50 text-blue-900" : "border-slate-300 bg-white/75 text-slate-600 hover:border-blue-400 hover:bg-white hover:text-blue-800"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), sentences.length === 0 ? "Ersten Satz hinzufügen" : "Weiteren Satz hinzufügen"]
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Plus, { className: "h-3.5 w-3.5" }), sentences.length === 0 ? "Ersten Satz hinzufügen" : "Weiteren Satz hinzufügen"]
 						})]
 					})
 				}),
-				(toastMessage || selectedSlot) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				(toastMessage || selectedSlot) && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "pointer-events-none absolute inset-x-0 bottom-4 z-40 flex justify-center px-5",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `pointer-events-auto flex items-center gap-4 rounded-xl border px-4 py-2 text-xs shadow-lg backdrop-blur-xs ${toastMessage ? "border-red-200 bg-rose-50/95 text-red-900" : "border-blue-200 bg-blue-50/95 text-blue-900"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: toastMessage ? toastMessage : selectedSlot?.type === "term" ? "Term-Sockel ausgewählt: Klicke links auf eine Variable oder Konstante." : selectedSlot?.type === "quantifier-var" ? "Quantor-Variablenplatz ausgewählt: Wähle eine Variable aus." : "Satz-Sockel ausgewählt: Klicke links auf ein Prädikat, einen Junktor oder einen Quantor." }), selectedSlot && !toastMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: toastMessage ? toastMessage : selectedSlot?.type === "term" ? "Term-Sockel ausgewählt: Klicke links auf eine Variable oder Konstante." : selectedSlot?.type === "quantifier-var" ? "Quantor-Variablenplatz ausgewählt: Wähle eine Variable aus." : "Satz-Sockel ausgewählt: Klicke links auf ein Prädikat, einen Junktor oder einen Quantor." }), selectedSlot && !toastMessage && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => onSelectSlot(null),
 							className: "font-semibold underline hover:no-underline whitespace-nowrap",
@@ -15888,43 +16155,43 @@
 			]
 		});
 	};
-	var SentenceRow = ({ sentence, index, totalCount, isActive, vocabulary, activeDrag, selectedSlot, hoveredBinderId, highlightedNodeIds, pulsedNodeId, openQVarPickerId, onToggleQVarPicker, zoom, onSelectSentence, onDuplicate, onRemove, onSelectSlot, onHoverBinder, onDropOnFormula, onDropOnTerm, onDropOnQuantifierVar, onDeleteNode, onUnwrapNode, onUpdateQuantifier, onUpdateBinaryOp, onClearTerm }) => {
-		const blocksWrapperRef = (0, import_react.useRef)(null);
+	var SentenceRow = ({ sentence, index, totalCount, isActive, isLevelMode, vocabulary, activeDrag, selectedSlot, hoveredBinderId, highlightedNodeIds, pulsedNodeId, openQVarPickerId, onToggleQVarPicker, zoom, onSelectSentence, onDuplicate, onRemove, onSelectSlot, onHoverBinder, onDropOnFormula, onDropOnTerm, onDropOnQuantifierVar, onDeleteNode, onUnwrapNode, onUpdateQuantifier, onUpdateBinaryOp, onClearTerm }) => {
+		const blocksWrapperRef = import_react.useRef(null);
 		const { ast, analysis } = sentence;
 		const rowSlot = selectedSlot && selectedSlot.sentenceId === sentence.id ? selectedSlot : null;
 		const badgeText = analysis.classification === "sentence" ? "Satz" : analysis.classification === "open" ? "Satzfunktion" : "Offen";
 		const badgeCls = analysis.classification === "sentence" ? "text-emerald-700" : analysis.classification === "open" ? "text-red-700" : "text-amber-700";
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			onClick: (e) => {
 				e.stopPropagation();
 				onSelectSentence();
 			},
 			className: `group/row relative inline-flex flex-col rounded-2xl border transition-colors ${isActive ? "border-blue-300/90 bg-white/55 shadow-xs" : "border-slate-200/80 bg-white/30 hover:border-slate-300"}`,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-center justify-between gap-6 border-b border-slate-200/70 px-4 py-1.5 text-[11px]",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-2 min-w-0",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: `font-semibold whitespace-nowrap ${isActive ? "text-blue-700" : "text-slate-500"}`,
-							children: [index + 1, "."]
+							children: isLevelMode ? "Entwurf" : `${index + 1}.`
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "font-logic font-semibold text-slate-800 whitespace-nowrap",
 							children: analysis.formulaString
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "text-slate-300",
 							children: "·"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: `font-semibold whitespace-nowrap ${badgeCls}`,
 							children: badgeText
 						})
 					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), !isLevelMode && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-1 opacity-70 transition-opacity group-hover/row:opacity-100",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -15932,8 +16199,8 @@
 						},
 						title: "Satz duplizieren",
 						className: "inline-flex h-6 w-6 items-center justify-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-900",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3 w-3" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Copy, { className: "h-3 w-3" })
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: (e) => {
 							e.stopPropagation();
@@ -15941,23 +16208,23 @@
 						},
 						title: "Satz entfernen",
 						className: "inline-flex h-6 w-6 items-center justify-center rounded text-slate-500 hover:bg-red-50 hover:text-red-700",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3 w-3" })
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3 w-3" })
 					})]
 				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				ref: blocksWrapperRef,
 				style: { paddingBottom: `${Math.max(54, analysis.binders.length * 15 + 32)}px` },
 				className: "relative inline-block px-5 pt-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BindingWireOverlay, {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(BindingWireOverlay, {
 					containerRef: blocksWrapperRef,
 					ast,
 					analysis,
 					zoom,
 					hoveredBinderId
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					"data-root-block": "true",
 					className: "relative inline-block whitespace-nowrap",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockRenderer, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(BlockRenderer, {
 						node: ast,
 						analysis,
 						vocabulary,
@@ -16663,9 +16930,544 @@
 			quantifierDepthById
 		};
 	}
+	function areFormulasEquivalent(nodeA, nodeB, allowCommutative = true, envA = {}, envB = {}, depth = 0) {
+		if (nodeA.kind !== nodeB.kind) return false;
+		switch (nodeA.kind) {
+			case "formula-hole": return nodeB.kind === "formula-hole";
+			case "atom":
+				if (nodeB.kind !== "atom") return false;
+				if (nodeA.predicate !== nodeB.predicate) return false;
+				if (nodeA.args.length !== nodeB.args.length) return false;
+				return nodeA.args.every((ta, idx) => {
+					const tb = nodeB.args[idx];
+					if (ta.kind !== tb.kind) return false;
+					if (ta.kind === "term-hole") return true;
+					if (ta.kind === "constant" && tb.kind === "constant") return ta.symbol === tb.symbol;
+					if (ta.kind === "variable" && tb.kind === "variable") {
+						const boundA = envA[ta.symbol];
+						const boundB = envB[tb.symbol];
+						if (boundA !== void 0 || boundB !== void 0) return boundA === boundB;
+						return ta.symbol === tb.symbol;
+					}
+					return false;
+				});
+			case "unary": return nodeB.kind === "unary" && nodeA.op === nodeB.op && areFormulasEquivalent(nodeA.operand, nodeB.operand, allowCommutative, envA, envB, depth);
+			case "binary":
+				if (nodeB.kind !== "binary" || nodeA.op !== nodeB.op) return false;
+				if (areFormulasEquivalent(nodeA.left, nodeB.left, allowCommutative, envA, envB, depth) && areFormulasEquivalent(nodeA.right, nodeB.right, allowCommutative, envA, envB, depth)) return true;
+				if (allowCommutative && (nodeA.op === "∧" || nodeA.op === "∨" || nodeA.op === "↔")) return areFormulasEquivalent(nodeA.left, nodeB.right, allowCommutative, envA, envB, depth) && areFormulasEquivalent(nodeA.right, nodeB.left, allowCommutative, envA, envB, depth);
+				return false;
+			case "quantifier": {
+				if (nodeB.kind !== "quantifier" || nodeA.quantifier !== nodeB.quantifier) return false;
+				const nextDepth = depth + 1;
+				return areFormulasEquivalent(nodeA.body, nodeB.body, allowCommutative, {
+					...envA,
+					[nodeA.variable]: nextDepth
+				}, {
+					...envB,
+					[nodeB.variable]: nextDepth
+				}, nextDepth);
+			}
+		}
+	}
+	// src/components/LevelModePanel.tsx
+	var LevelModePanel = ({ challenges, activeChallengeId, solvedChallengeIds, currentAst, currentAnalysis, onSelectChallenge, onResetChallenge, onMarkSolved, onClose }) => {
+		const [showHint, setShowHint] = import_react.useState(false);
+		const [feedback, setFeedback] = import_react.useState(null);
+		const activeIndex = challenges.findIndex((c) => c.id === activeChallengeId);
+		const activeChallenge = challenges[activeIndex >= 0 ? activeIndex : 0];
+		const nextChallenge = activeIndex >= 0 && activeIndex + 1 < challenges.length ? challenges[activeIndex + 1] : null;
+		const isAlreadySolved = solvedChallengeIds.includes(activeChallenge.id);
+		import_react.useEffect(() => {
+			setShowHint(false);
+			setFeedback(null);
+		}, [activeChallengeId]);
+		import_react.useEffect(() => {
+			setFeedback(null);
+		}, [currentAst]);
+		const handleCheck = () => {
+			if (!currentAst || !currentAnalysis || currentAnalysis.classification === "incomplete") {
+				setFeedback({
+					kind: "warning",
+					text: "Bitte fülle zuerst alle leeren Platzhalter (α, β, □) in deinem Entwurf aus."
+				});
+				return;
+			}
+			if (currentAnalysis.classification === "open") {
+				const freeVars = Array.from(new Set(currentAnalysis.freeVariables.map((f) => f.symbol))).join(", ");
+				setFeedback({
+					kind: "error",
+					text: `Dein Ausdruck ist noch eine offene Satzfunktion: Die Variable(n) ${freeVars} sind nicht durch einen Quantor gebunden.`
+				});
+				return;
+			}
+			if (activeChallenge.targets.some((makeTarget) => areFormulasEquivalent(currentAst, makeTarget(), true))) {
+				onMarkSolved(activeChallenge.id);
+				setFeedback({
+					kind: "success",
+					text: activeChallenge.successExplanation
+				});
+				return;
+			}
+			const commonMistake = activeChallenge.diagnoseCommonMistake?.(currentAst, currentAnalysis);
+			if (commonMistake) {
+				setFeedback({
+					kind: "error",
+					text: commonMistake
+				});
+				return;
+			}
+			setFeedback({
+				kind: "error",
+				text: `Dein Satz „${currentAnalysis.formulaString}“ stimmt strukturell noch nicht mit der gesuchten Formalisierung überein. Prüfe Quantoren, Junktoren und die Reihenfolge der Terme.`
+			});
+		};
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("aside", {
+			className: "flex h-full min-h-0 flex-col border-l border-slate-200 bg-white",
+			children: [
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3",
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "flex items-center gap-2 min-w-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trophy, { className: "h-4 w-4 shrink-0 text-amber-600" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+								className: "text-sm font-semibold text-slate-900",
+								children: "Level-Modus"
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
+								className: "text-[11px] font-medium text-slate-500",
+								children: [
+									solvedChallengeIds.length,
+									" / ",
+									challenges.length,
+									" gelöst"
+								]
+							})]
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						type: "button",
+						onClick: onClose,
+						title: "Level-Modus beenden",
+						className: "inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "h-3.5 w-3.5" }), "Beenden"]
+					})]
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "max-h-52 shrink-0 divide-y divide-slate-100 overflow-y-auto border-b border-slate-200 bg-slate-50/60",
+					children: challenges.map((c) => {
+						const isSelected = c.id === activeChallenge.id;
+						const isSolved = solvedChallengeIds.includes(c.id);
+						return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onSelectChallenge(c.id),
+							className: `flex w-full items-center justify-between gap-2 px-4 py-2 text-left transition-colors ${isSelected ? "bg-blue-50/90 text-blue-950" : "hover:bg-white text-slate-800"}`,
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "min-w-0 flex-1",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-center gap-1.5 text-xs font-semibold",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: isSelected ? "text-blue-700" : "text-slate-500",
+										children: [c.levelNumber, "."]
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "truncate",
+										children: c.title
+									})]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "mt-0.5 text-[11px] text-slate-500",
+									children: c.difficulty
+								})]
+							}), isSolved ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								"aria-label": "Gelöst",
+								className: "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700",
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "h-3 w-3 stroke-[2.5]" })
+							}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								"aria-hidden": "true",
+								className: `h-2 w-2 shrink-0 rounded-full ${isSelected ? "bg-blue-600" : "bg-slate-300"}`
+							})]
+						}, c.id);
+					})
+				}),
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "flex-1 space-y-4 overflow-y-auto p-4",
+					children: [
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center justify-between gap-2 text-[11px] font-medium text-slate-500",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+								"Level ",
+								activeChallenge.levelNumber,
+								" · ",
+								activeChallenge.difficulty
+							] }), isAlreadySolved && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								className: "inline-flex items-center gap-1 font-semibold text-emerald-700",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-3.5 w-3.5" }), "Gelöst"]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "mt-1.5 text-base font-semibold leading-snug text-slate-900",
+							children: activeChallenge.naturalSentence
+						})] }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-lg border border-slate-200 bg-slate-50/80 p-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mb-2 text-[11px] font-semibold text-slate-600",
+								children: "Zuordnung"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("dl", {
+								className: "space-y-1.5",
+								children: activeChallenge.legend.map((item) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex items-baseline gap-2.5 text-xs",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
+										className: "w-10 shrink-0 font-logic font-semibold text-slate-900",
+										children: item.symbol
+									}), /* @__PURE__ */ import_jsx_runtime.jsx("dd", {
+										className: "text-slate-700",
+										children: item.meaning
+									})]
+								}, item.symbol))
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-lg border border-slate-200 bg-white px-3 py-2",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "text-[11px] font-medium text-slate-500",
+								children: "Aktueller Entwurf"
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "mt-0.5 font-logic text-sm font-semibold text-slate-900",
+								children: currentAnalysis ? currentAnalysis.formulaString : "α"
+							})]
+						}),
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: handleCheck,
+									className: "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-3.5 w-3.5" }), "Lösung prüfen"]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => setShowHint((h) => !h),
+									className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${showHint ? "border-amber-300 bg-amber-50 text-amber-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`,
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lightbulb, { className: "h-3.5 w-3.5" }), "Hinweis"]
+								}),
+								/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+									type: "button",
+									onClick: () => {
+										onResetChallenge();
+										setFeedback(null);
+									},
+									title: "Entwurf für dieses Level leeren",
+									className: "inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, { className: "h-3.5 w-3.5" }), "Leeren"]
+								})
+							]
+						}),
+						showHint && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-950",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+								className: "font-semibold",
+								children: "Hinweis: "
+							}), activeChallenge.hint]
+						}),
+						feedback && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+							className: `rounded-lg border p-3 text-xs leading-relaxed ${feedback.kind === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-950" : feedback.kind === "warning" ? "border-amber-200 bg-amber-50 text-amber-950" : "border-red-200 bg-rose-50 text-red-950"}`,
+							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-start gap-2",
+								children: [feedback.kind === "success" ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "mt-0.5 h-4 w-4 shrink-0 text-emerald-600" }) : feedback.kind === "warning" ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleQuestionMark, { className: "mt-0.5 h-4 w-4 shrink-0 text-amber-600" }) : /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "mt-0.5 h-4 w-4 shrink-0 text-red-600" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "min-w-0 flex-1 space-y-2",
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: feedback.text }), feedback.kind === "success" && nextChallenge && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+										type: "button",
+										onClick: () => onSelectChallenge(nextChallenge.id),
+										className: "inline-flex items-center gap-1 rounded-md bg-emerald-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap",
+										children: [
+											"Nächstes Level (",
+											nextChallenge.levelNumber,
+											")",
+											/* @__PURE__ */ import_jsx_runtime.jsx(ArrowRight, { className: "h-3.5 w-3.5" })
+										]
+									})]
+								})]
+							})
+						})
+					]
+				})
+			]
+		});
+	};
+	// src/data/challenges.ts
+	var LEVEL_CHALLENGES = [
+		{
+			id: "lvl-1-anna",
+			levelNumber: 1,
+			title: "Singuläre Verneinung",
+			difficulty: "Einstieg",
+			naturalSentence: "„Anna geht nicht spazieren.“",
+			legend: [{
+				symbol: "a",
+				meaning: "Anna"
+			}, {
+				symbol: "Fx",
+				meaning: "x geht spazieren"
+			}],
+			hint: "Anna ist eine feste Individuenkonstante (ohne Bindungsstiel), also brauchst du keinen Quantor.",
+			targets: [() => makeUnary(makeAtom("F", [makeConst("a")]))],
+			successExplanation: "Richtig! Da „Anna“ ein Eigenname ist, steht im Prädikat F die geschlossene Konstante „a“ ohne Quantor."
+		},
+		{
+			id: "lvl-2-glow",
+			levelNumber: 2,
+			title: "Einfache Existenzaussage",
+			difficulty: "Einstieg",
+			naturalSentence: "„Es gibt mindestens ein Ding, das leuchtet.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x leuchtet"
+			}],
+			hint: "Nutze den Existenzquantor ∃ mit einer Variable (z.B. x) und setze sie in das Prädikat F ein.",
+			targets: [() => makeQuantifier("∃", "x", makeAtom("F", [makeVar("x")]))],
+			successExplanation: "Genau! Der Existenzquantor bindet die Variable in F, sodass aus der Satzfunktion ein wahrer oder falscher Satz entsteht."
+		},
+		{
+			id: "lvl-3-mortal",
+			levelNumber: 3,
+			title: "Klassischer Allsatz",
+			difficulty: "Einstieg",
+			naturalSentence: "„Alle Menschen sind sterblich.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x ist ein Mensch"
+			}, {
+				symbol: "Gx",
+				meaning: "x ist sterblich"
+			}],
+			hint: "Allsätze („Für alle x: wenn x ein Mensch ist, dann ist x sterblich“) werden mit → verknüpft, nicht mit ∧!",
+			targets: [() => makeQuantifier("∀", "x", makeBinary("→", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "quantifier" && ast.quantifier === "∀" && ast.body.kind === "binary" && ast.body.op === "∧") return "Achtung: ∀x(Fx ∧ Gx) würde bedeuten „Alles im Universum ist ein Mensch und sterblich“. Für „Alle F sind G“ brauchst du das Konditional →!";
+				return null;
+			},
+			successExplanation: "Treffer! ∀x(Fx → Gx) drückt sauber aus: Wenn irgendein x ein Mensch ist, dann ist es auch sterblich."
+		},
+		{
+			id: "lvl-4-cat",
+			levelNumber: 4,
+			title: "Existenz mit zwei Eigenschaften",
+			difficulty: "Mittel",
+			naturalSentence: "„Mindestens eine Katze schläft.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x ist eine Katze"
+			}, {
+				symbol: "Gx",
+				meaning: "x schläft"
+			}],
+			hint: "Bei Existenzaussagen („Es gibt ein x, das Katze ist UND schläft“) gehört innen eine Konjunktion ∧ hin.",
+			targets: [() => makeQuantifier("∃", "x", makeBinary("∧", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "quantifier" && ast.quantifier === "∃" && ast.body.kind === "binary" && ast.body.op === "→") return "Achtung: ∃x(Fx → Gx) wäre schon wahr, sobald es irgendetwas gibt, das keine Katze ist! Für Existenzsätze brauchst du hier die Konjunktion ∧.";
+				return null;
+			},
+			successExplanation: "Richtig! Bei „Es gibt ein F, das G ist“ verbindet die Konjunktion ∧ beide Eigenschaften unter dem Existenzquantor."
+		},
+		{
+			id: "lvl-5-dogs",
+			levelNumber: 5,
+			title: "Zusammengesetzter Allsatz",
+			difficulty: "Mittel",
+			naturalSentence: "„Alle Hunde, die bellen, beißen nicht.“",
+			legend: [
+				{
+					symbol: "Fx",
+					meaning: "x ist ein Hund"
+				},
+				{
+					symbol: "Gx",
+					meaning: "x bellt"
+				},
+				{
+					symbol: "Hx",
+					meaning: "x beißt"
+				}
+			],
+			hint: "Zwei Bedingungen im Vorderglied („Hund und bellt“) verbindest du mit ∧ und verknüpfst sie per → mit dem verneinten H.",
+			targets: [() => makeQuantifier("∀", "x", makeBinary("→", makeBinary("∧", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])), makeUnary(makeAtom("H", [makeVar("x")]))))],
+			successExplanation: "Perfekt! Alle drei x-Vorkommen docken sauber an die Bindungsschiene von ∀x an, und die Klammerung trennt Bedingung und Folge eindeutig."
+		},
+		{
+			id: "lvl-6-relation-const",
+			levelNumber: 6,
+			title: "Zweistellige Relation mit Konstante",
+			difficulty: "Mittel",
+			naturalSentence: "„Sokrates bewundert jemanden, der weise ist.“",
+			legend: [
+				{
+					symbol: "a",
+					meaning: "Sokrates"
+				},
+				{
+					symbol: "Fx",
+					meaning: "x ist weise"
+				},
+				{
+					symbol: "Jxy",
+					meaning: "x bewundert y"
+				}
+			],
+			hint: "Achte bei J auf die Reihenfolge der Plätze: Sokrates (a) steht vorne, die gesuchte Variable hinten!",
+			targets: [() => makeQuantifier("∃", "x", makeBinary("∧", makeAtom("F", [makeVar("x")]), makeAtom("J", [makeConst("a"), makeVar("x")])))],
+			successExplanation: "Gelöst! Die Konstante „a“ bleibt ohne Bindungsstiel fest auf Sokrates verankert, während „x“ an ∃ gebunden wird."
+		},
+		{
+			id: "lvl-7-nested-quant",
+			levelNumber: 7,
+			title: "Verschachtelte Quantoren",
+			difficulty: "Knobel",
+			naturalSentence: "„Jeder Mensch respektiert mindestens jemanden.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x ist ein Mensch"
+			}, {
+				symbol: "Kxy",
+				meaning: "x respektiert y"
+			}],
+			hint: "Außen steht ∀x für „Jeder Mensch“ (Fx → …), und im Nachglied folgt ein innerer Existenzquantor ∃y für das Gegenüber.",
+			targets: [() => makeQuantifier("∀", "x", makeBinary("→", makeAtom("F", [makeVar("x")]), makeQuantifier("∃", "y", makeAtom("K", [makeVar("x"), makeVar("y")]))))],
+			successExplanation: "Stark! Die grüne/zweite Schiene bindet nur y, während die äußere Schiene sauber durchläuft und x in Fx sowie im ersten Platz von K bindet."
+		},
+		{
+			id: "lvl-8-penguin",
+			levelNumber: 8,
+			title: "„Kein …“-Aussage",
+			difficulty: "Knobel",
+			naturalSentence: "„Kein Pinguin kann fliegen.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x ist ein Pinguin"
+			}, {
+				symbol: "Gx",
+				meaning: "x kann fliegen"
+			}],
+			hint: "Es gibt zwei gleichwertige Lösungen: „Es gibt keinen Pinguin, der fliegen kann“ (¬∃…) oder „Alle Pinguine können nicht fliegen“ (∀… → ¬…).",
+			targets: [() => makeUnary(makeQuantifier("∃", "x", makeBinary("∧", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])))), () => makeQuantifier("∀", "x", makeBinary("→", makeAtom("F", [makeVar("x")]), makeUnary(makeAtom("G", [makeVar("x")]))))],
+			successExplanation: "Meisterhaft! Sowohl ¬∃x(Fx ∧ Gx) als auch ∀x(Fx → ¬Gx) formalisieren die verneinte All- bzw. Existenzaussage exakt."
+		},
+		{
+			id: "lvl-9-sufficient",
+			levelNumber: 9,
+			title: "Hinreichende Bedingung",
+			difficulty: "Mittel",
+			naturalSentence: "„Dass Anna einen gültigen Ausweis hat, ist hinreichend dafür, dass Anna mitfahren darf.“",
+			legend: [
+				{
+					symbol: "a",
+					meaning: "Anna"
+				},
+				{
+					symbol: "Fx",
+					meaning: "x hat einen gültigen Ausweis"
+				},
+				{
+					symbol: "Gx",
+					meaning: "x darf mitfahren"
+				}
+			],
+			hint: "„P ist hinreichend für Q“ bedeutet: Sobald P gilt, ist auch Q erfüllt (Wenn P, dann Q).",
+			targets: [() => makeBinary("→", makeAtom("F", [makeConst("a")]), makeAtom("G", [makeConst("a")]))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "binary" && ast.op === "→" && ast.left.kind === "atom" && ast.left.predicate === "G" && ast.right.kind === "atom" && ast.right.predicate === "F") return "Du hast Bedingung und Folge vertauscht: „F ist hinreichend für G“ bedeutet „Wenn F, dann G“ (Fa → Ga), nicht Ga → Fa.";
+				if (ast.kind === "binary" && ast.op === "↔") return "Das Bikonditional ↔ verlangt zusätzlich, dass der Ausweis auch notwendig ist. „Hinreichend“ allein entspricht nur dem Konditional →.";
+				return null;
+			},
+			successExplanation: "Genau! Eine hinreichende Bedingung steht immer im Vorderglied des Konditionals: Fa → Ga."
+		},
+		{
+			id: "lvl-10-necessary",
+			levelNumber: 10,
+			title: "Notwendige Bedingung",
+			difficulty: "Mittel",
+			naturalSentence: "„Für jedes Wesen gilt: Dass es atmet, ist eine notwendige Bedingung dafür, dass es lebt.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x lebt"
+			}, {
+				symbol: "Gx",
+				meaning: "x atmet"
+			}],
+			hint: "„Q ist notwendig für P“ bedeutet „Ohne Q kein P“ — also: Wenn P gilt, muss Q gelten (∀x(Fx → Gx)).",
+			targets: [() => makeQuantifier("∀", "x", makeBinary("→", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "quantifier" && ast.quantifier === "∀" && ast.body.kind === "binary" && ast.body.op === "→" && ast.body.left.kind === "atom" && ast.body.left.predicate === "G" && ast.body.right.kind === "atom" && ast.body.right.predicate === "F") return "Achtung: „Gx ist notwendig für Fx“ heißt nicht „Wenn Gx, dann Fx“, sondern „Ohne Gx kein Fx“ — also „Wenn Fx, dann Gx“: ∀x(Fx → Gx).";
+				if (ast.kind === "quantifier" && ast.quantifier === "∀" && ast.body.kind === "binary" && ast.body.op === "∧") return "Mit ∧ behauptest du, alles im Universum würde leben und atmen. Für notwendige Bedingungen brauchst du das Konditional → in der Richtung Fx → Gx.";
+				return null;
+			},
+			successExplanation: "Richtig! Eine notwendige Bedingung steht im Hinterglied des Konditionals: Wenn x lebt (Fx), dann muss x atmen (Gx)."
+		},
+		{
+			id: "lvl-11-sufficient-necessary",
+			levelNumber: 11,
+			title: "Hinreichend und notwendig",
+			difficulty: "Knobel",
+			naturalSentence: "„Für jede Zahl gilt: Gerade zu sein ist hinreichend und notwendig dafür, durch zwei teilbar zu sein.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x ist gerade"
+			}, {
+				symbol: "Gx",
+				meaning: "x ist durch zwei teilbar"
+			}],
+			hint: "Wenn eine Bedingung gleichzeitig hinreichend (→) und notwendig (←) ist, verbinden beide Richtungen sich zum Bikonditional ↔.",
+			targets: [() => makeQuantifier("∀", "x", makeBinary("↔", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "quantifier" && ast.quantifier === "∀" && ast.body.kind === "binary" && ast.body.op === "→") return "Das einfache Konditional → deckt nur eine Richtung ab. „Hinreichend und notwendig“ erfordert das Bikonditional ↔.";
+				return null;
+			},
+			successExplanation: "Perfekt! „Hinreichend und notwendig“ entspricht genau dem Bikonditional ∀x(Fx ↔ Gx) — beide Eigenschaften treten stets gemeinsam auf."
+		},
+		{
+			id: "lvl-12-quantifier-negation-swap",
+			levelNumber: 12,
+			title: "Quantorenwechsel bei Verneinung",
+			difficulty: "Knobel",
+			naturalSentence: "„Nicht alle Vögel können fliegen.“",
+			legend: [{
+				symbol: "Fx",
+				meaning: "x ist ein Vogel"
+			}, {
+				symbol: "Gx",
+				meaning: "x kann fliegen"
+			}],
+			hint: "Verneine entweder den gesamten Allsatz ¬∀x(Fx → Gx) oder nutze den Quantorenwechsel zu ∃x(Fx ∧ ¬Gx).",
+			targets: [() => makeUnary(makeQuantifier("∀", "x", makeBinary("→", makeAtom("F", [makeVar("x")]), makeAtom("G", [makeVar("x")])))), () => makeQuantifier("∃", "x", makeBinary("∧", makeAtom("F", [makeVar("x")]), makeUnary(makeAtom("G", [makeVar("x")]))))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "quantifier" && ast.quantifier === "∀" && ast.body.kind === "binary" && ast.body.op === "→" && ast.body.right.kind === "unary") return "Vorsicht beim Quantorenwechsel: ∀x(Fx → ¬Gx) würde bedeuten „Kein Vogel kann fliegen“. „Nicht alle“ entspricht ¬∀x(Fx → Gx) bzw. ∃x(Fx ∧ ¬Gx).";
+				if (ast.kind === "unary" && ast.operand.kind === "quantifier" && ast.operand.quantifier === "∀" && ast.operand.body.kind === "binary" && ast.operand.body.op === "∧") return "Fast! Innerhalb von „alle Vögel können fliegen“ brauchst du das Konditional → statt ∧, also ¬∀x(Fx → Gx).";
+				return null;
+			},
+			successExplanation: "Starke Leistung! Durch Quantorenwechsel wird aus der äußeren Negation ¬∀x(Fx → Gx) die äquivalente Existenzaussage ∃x(Fx ∧ ¬Gx)."
+		},
+		{
+			id: "lvl-13-quantifier-order-swap",
+			levelNumber: 13,
+			title: "Quantorenwechsel (∀∃ vs. ∃∀)",
+			difficulty: "Knobel",
+			naturalSentence: "„Es gibt eine Person, die von allen bewundert wird.“",
+			legend: [{
+				symbol: "Jxy",
+				meaning: "x bewundert y"
+			}],
+			hint: "Wenn eine feste Person y für alle x dieselbe sein soll, muss ∃y ganz außen vor ∀x stehen!",
+			targets: [() => makeQuantifier("∃", "y", makeQuantifier("∀", "x", makeAtom("J", [makeVar("x"), makeVar("y")])))],
+			diagnoseCommonMistake: (ast) => {
+				if (ast.kind === "quantifier" && ast.quantifier === "∀" && ast.body.kind === "quantifier" && ast.body.quantifier === "∃") return "Achtung beim Quantorenwechsel: ∀x∃y Jxy bedeutet nur „Jeder bewundert jemanden (vielleicht jeweils jemand anderen)“. Hier gibt es aber ein festes y für alle x: ∃y∀x Jxy!";
+				if (ast.kind === "quantifier" && ast.quantifier === "∃" && ast.body.kind === "quantifier" && ast.body.quantifier === "∀" && ast.body.body.kind === "atom" && ast.body.body.predicate === "J" && ast.body.body.args[0]?.kind === "variable" && ast.body.body.args[0].symbol === ast.variable) return "Die Quantoren sind richtig, aber die Plätze in Jxy sind vertauscht: So steht dort „Es gibt jemanden, der alle bewundert“, statt „von allen bewundert wird“.";
+				return null;
+			},
+			successExplanation: "Geschafft! ∃y∀x Jxy hält ein einziges y fest, das von jedem x bewundert wird — ein großer Unterschied zu ∀x∃y Jxy."
+		}
+	];
 	// src/App.tsx
 	var STORAGE_VOCAB_KEY = "pl-studio-vocab-v2";
 	var STORAGE_WORKSPACE_KEY = "pl-studio-workspace-v4";
+	var STORAGE_CHALLENGES_KEY = "pl-studio-challenges-v1";
 	function createInitialWorkspace() {
 		return {
 			sentences: [],
@@ -16726,6 +17528,16 @@
 		} catch {}
 		return createInitialWorkspace();
 	}
+	function loadSolvedChallengeIds() {
+		try {
+			const raw = localStorage.getItem(STORAGE_CHALLENGES_KEY);
+			if (raw) {
+				const parsed = JSON.parse(raw);
+				if (Array.isArray(parsed)) return parsed.filter((item) => typeof item === "string");
+			}
+		} catch {}
+		return [];
+	}
 	function buildAstFromPayload(payload) {
 		switch (payload.itemType) {
 			case "predicate": return makeEmptyAtom(payload.symbol, payload.arity);
@@ -16736,49 +17548,81 @@
 		}
 	}
 	function App() {
-		const [vocabulary, setVocabulary] = (0, import_react.useState)(loadInitialVocabulary);
-		const [history, setHistory] = (0, import_react.useState)(() => ({
+		const [vocabulary, setVocabulary] = import_react.useState(loadInitialVocabulary);
+		const [history, setHistory] = import_react.useState(() => ({
 			past: [],
 			present: loadInitialWorkspace(),
 			future: []
 		}));
-		const [activeDrag, setActiveDrag] = (0, import_react.useState)(null);
-		const [selectedSlot, setSelectedSlot] = (0, import_react.useState)(null);
-		const [hoveredBinderId, setHoveredBinderId] = (0, import_react.useState)(null);
-		const [toastMessage, setToastMessage] = (0, import_react.useState)(null);
-		const emptyHighlights = (0, import_react.useMemo)(() => /* @__PURE__ */ new Set(), []);
+		const [activeDrag, setActiveDrag] = import_react.useState(null);
+		const [selectedSlot, setSelectedSlot] = import_react.useState(null);
+		const [hoveredBinderId, setHoveredBinderId] = import_react.useState(null);
+		const [toastMessage, setToastMessage] = import_react.useState(null);
+		const [levelMode, setLevelMode] = import_react.useState(false);
+		const [activeChallengeId, setActiveChallengeId] = import_react.useState(LEVEL_CHALLENGES[0].id);
+		const [solvedChallengeIds, setSolvedChallengeIds] = import_react.useState(loadSolvedChallengeIds);
+		const [challengeHistory, setChallengeHistory] = import_react.useState(() => ({
+			past: [],
+			present: makeFormulaHole("α"),
+			future: []
+		}));
+		const emptyHighlights = import_react.useMemo(() => /* @__PURE__ */ new Set(), []);
 		const workspace = history.present;
-		const analyzedSentences = (0, import_react.useMemo)(() => workspace.sentences.map((s) => ({
+		const analyzedSentences = import_react.useMemo(() => workspace.sentences.map((s) => ({
 			id: s.id,
 			ast: s.ast,
 			analysis: analyzeFormula(s.ast)
 		})), [workspace.sentences]);
-		(0, import_react.useEffect)(() => {
+		const challengeAnalysis = import_react.useMemo(() => analyzeFormula(challengeHistory.present), [challengeHistory.present]);
+		const levelSentences = import_react.useMemo(() => [{
+			id: "challenge",
+			ast: challengeHistory.present,
+			analysis: challengeAnalysis
+		}], [challengeAnalysis, challengeHistory.present]);
+		const activeChallenge = import_react.useMemo(() => LEVEL_CHALLENGES.find((c) => c.id === activeChallengeId) ?? LEVEL_CHALLENGES[0], [activeChallengeId]);
+		import_react.useEffect(() => {
 			try {
 				localStorage.setItem(STORAGE_VOCAB_KEY, JSON.stringify(vocabulary));
 			} catch {}
 		}, [vocabulary]);
-		(0, import_react.useEffect)(() => {
+		import_react.useEffect(() => {
 			try {
 				localStorage.setItem(STORAGE_WORKSPACE_KEY, JSON.stringify(workspace));
 			} catch {}
 		}, [workspace]);
-		const showToast = (0, import_react.useCallback)((msg) => {
+		import_react.useEffect(() => {
+			try {
+				localStorage.setItem(STORAGE_CHALLENGES_KEY, JSON.stringify(solvedChallengeIds));
+			} catch {}
+		}, [solvedChallengeIds]);
+		const showToast = import_react.useCallback((msg) => {
 			setToastMessage(msg);
 		}, []);
-		(0, import_react.useEffect)(() => {
+		import_react.useEffect(() => {
 			if (!toastMessage) return;
 			const t = window.setTimeout(() => setToastMessage(null), 4200);
 			return () => window.clearTimeout(t);
 		}, [toastMessage]);
-		const commitWorkspace = (0, import_react.useCallback)((nextWorkspace) => {
+		const commitWorkspace = import_react.useCallback((nextWorkspace) => {
 			setHistory((h) => ({
 				past: [...h.past.slice(-39), h.present],
 				present: nextWorkspace,
 				future: []
 			}));
 		}, []);
-		const updateSentenceAst = (0, import_react.useCallback)((sentenceId, updater) => {
+		const commitChallengeAst = import_react.useCallback((nextAst) => {
+			setChallengeHistory((h) => ({
+				past: [...h.past.slice(-39), h.present],
+				present: nextAst,
+				future: []
+			}));
+		}, []);
+		const updateSentenceAst = import_react.useCallback((sentenceId, updater) => {
+			if (levelMode) {
+				const nextAst = updater(challengeHistory.present);
+				commitChallengeAst(nextAst);
+				return nextAst;
+			}
 			const target = workspace.sentences.find((s) => s.id === sentenceId);
 			if (!target) return null;
 			const nextAst = updater(target.ast);
@@ -16791,8 +17635,27 @@
 				activeSentenceId: sentenceId
 			});
 			return nextAst;
-		}, [commitWorkspace, workspace.sentences]);
-		const handleUndo = (0, import_react.useCallback)(() => {
+		}, [
+			challengeHistory.present,
+			commitChallengeAst,
+			commitWorkspace,
+			levelMode,
+			workspace.sentences
+		]);
+		const handleUndo = import_react.useCallback(() => {
+			if (levelMode) {
+				setChallengeHistory((h) => {
+					if (h.past.length === 0) return h;
+					const previous = h.past[h.past.length - 1];
+					return {
+						past: h.past.slice(0, -1),
+						present: previous,
+						future: [h.present, ...h.future]
+					};
+				});
+				setSelectedSlot(null);
+				return;
+			}
 			setHistory((h) => {
 				if (h.past.length === 0) return h;
 				const previous = h.past[h.past.length - 1];
@@ -16803,8 +17666,21 @@
 				};
 			});
 			setSelectedSlot(null);
-		}, []);
-		const handleRedo = (0, import_react.useCallback)(() => {
+		}, [levelMode]);
+		const handleRedo = import_react.useCallback(() => {
+			if (levelMode) {
+				setChallengeHistory((h) => {
+					if (h.future.length === 0) return h;
+					const [next, ...rest] = h.future;
+					return {
+						past: [...h.past, h.present],
+						present: next,
+						future: rest
+					};
+				});
+				setSelectedSlot(null);
+				return;
+			}
 			setHistory((h) => {
 				if (h.future.length === 0) return h;
 				const [next, ...rest] = h.future;
@@ -16815,15 +17691,44 @@
 				};
 			});
 			setSelectedSlot(null);
-		}, []);
-		const handleResetCanvas = (0, import_react.useCallback)(() => {
+		}, [levelMode]);
+		const handleResetCanvas = import_react.useCallback(() => {
+			if (levelMode) {
+				commitChallengeAst(makeFormulaHole("α"));
+				setSelectedSlot(null);
+				return;
+			}
 			commitWorkspace({
 				sentences: [],
 				activeSentenceId: null
 			});
 			setSelectedSlot(null);
-		}, [commitWorkspace]);
-		const handleSelectSentence = (0, import_react.useCallback)((sentenceId) => {
+		}, [
+			commitChallengeAst,
+			commitWorkspace,
+			levelMode
+		]);
+		const handleToggleLevelMode = import_react.useCallback(() => {
+			setLevelMode((prev) => !prev);
+			setSelectedSlot(null);
+		}, []);
+		const handleSelectChallenge = import_react.useCallback((id) => {
+			setActiveChallengeId(id);
+			setChallengeHistory({
+				past: [],
+				present: makeFormulaHole("α"),
+				future: []
+			});
+			setSelectedSlot(null);
+		}, []);
+		const handleResetChallenge = import_react.useCallback(() => {
+			commitChallengeAst(makeFormulaHole("α"));
+			setSelectedSlot(null);
+		}, [commitChallengeAst]);
+		const handleMarkSolved = import_react.useCallback((id) => {
+			setSolvedChallengeIds((prev) => prev.includes(id) ? prev : [...prev, id]);
+		}, []);
+		const handleSelectSentence = import_react.useCallback((sentenceId) => {
 			setHistory((h) => {
 				if (h.present.activeSentenceId === sentenceId) return h;
 				return {
@@ -16835,7 +17740,7 @@
 				};
 			});
 		}, []);
-		const handleAddSentence = (0, import_react.useCallback)((initialPayload) => {
+		const handleAddSentence = import_react.useCallback((initialPayload) => {
 			const initialAst = initialPayload ? buildAstFromPayload(initialPayload) ?? makeFormulaHole("α") : makeFormulaHole("α");
 			const newSentence = {
 				id: nextId("sent"),
@@ -16861,7 +17766,7 @@
 				else setSelectedSlot(null);
 			}
 		}, [commitWorkspace, workspace.sentences]);
-		const handleDuplicateSentence = (0, import_react.useCallback)((sentenceId) => {
+		const handleDuplicateSentence = import_react.useCallback((sentenceId) => {
 			const idx = workspace.sentences.findIndex((s) => s.id === sentenceId);
 			if (idx < 0) return;
 			const copy = {
@@ -16876,7 +17781,7 @@
 			});
 			setSelectedSlot(null);
 		}, [commitWorkspace, workspace.sentences]);
-		const handleRemoveSentence = (0, import_react.useCallback)((sentenceId) => {
+		const handleRemoveSentence = import_react.useCallback((sentenceId) => {
 			const idx = workspace.sentences.findIndex((s) => s.id === sentenceId);
 			if (idx < 0) return;
 			const next = workspace.sentences.filter((s) => s.id !== sentenceId);
@@ -16892,7 +17797,7 @@
 			workspace.activeSentenceId,
 			workspace.sentences
 		]);
-		const handleDropOnFormula = (0, import_react.useCallback)((sentenceId, targetNodeId, payload) => {
+		const handleDropOnFormula = import_react.useCallback((sentenceId, targetNodeId, payload) => {
 			if (payload.itemType === "variable" || payload.itemType === "constant") {
 				showToast(`„${payload.symbol}“ ist ein Term. Bitte in einen runden Sockel (□) eines Prädikats einsetzen.`);
 				return;
@@ -16908,7 +17813,7 @@
 			});
 			setSelectedSlot(null);
 		}, [showToast, updateSentenceAst]);
-		const handleDropOnTerm = (0, import_react.useCallback)((sentenceId, atomId, termIndex, payload) => {
+		const handleDropOnTerm = import_react.useCallback((sentenceId, atomId, termIndex, payload) => {
 			if (payload.itemType !== "variable" && payload.itemType !== "constant") {
 				showToast("In runde Prädikat-Sockel passen nur Individuenvariablen oder -konstanten.");
 				return;
@@ -16929,7 +17834,7 @@
 			}
 			setSelectedSlot(null);
 		}, [showToast, updateSentenceAst]);
-		const handleDropOnQuantifierVar = (0, import_react.useCallback)((sentenceId, quantifierId, payload) => {
+		const handleDropOnQuantifierVar = import_react.useCallback((sentenceId, quantifierId, payload) => {
 			if (payload.itemType === "constant") {
 				showToast(`Quantoren binden nur Individuenvariablen — die Konstante „${payload.symbol}“ ist bereits ein fester Eigenname.`);
 				return;
@@ -16941,7 +17846,7 @@
 			updateSentenceAst(sentenceId, (ast) => updateQuantifierSettings(ast, quantifierId, { variable: payload.symbol }));
 			setSelectedSlot(null);
 		}, [showToast, updateSentenceAst]);
-		const handleQuickInsert = (0, import_react.useCallback)((payload) => {
+		const handleQuickInsert = import_react.useCallback((payload) => {
 			if (selectedSlot) {
 				if (selectedSlot.type === "term") {
 					handleDropOnTerm(selectedSlot.sentenceId, selectedSlot.nodeId, selectedSlot.termIndex ?? 0, payload);
@@ -16956,7 +17861,10 @@
 					return;
 				}
 			}
-			const activeSentence = workspace.sentences.find((s) => s.id === workspace.activeSentenceId) ?? workspace.sentences[0];
+			const activeSentence = levelMode ? {
+				id: "challenge",
+				ast: challengeHistory.present
+			} : workspace.sentences.find((s) => s.id === workspace.activeSentenceId) ?? workspace.sentences[0];
 			if (!activeSentence) {
 				if (payload.itemType === "variable" || payload.itemType === "constant") showToast("Erstelle zuerst einen Satz oder ziehe ein Prädikat auf die Arbeitsfläche.");
 				else handleAddSentence(payload);
@@ -16979,20 +17887,22 @@
 			}
 			showToast("Klicke auf einen Satz-Sockel oder ziehe das Prädikat auf einen Satz bzw. die freie Fläche.");
 		}, [
+			challengeHistory.present,
 			handleAddSentence,
 			handleDropOnFormula,
 			handleDropOnQuantifierVar,
 			handleDropOnTerm,
+			levelMode,
 			selectedSlot,
 			showToast,
 			workspace.activeSentenceId,
 			workspace.sentences
 		]);
-		const handleDeleteNode = (0, import_react.useCallback)((sentenceId, nodeId) => {
+		const handleDeleteNode = import_react.useCallback((sentenceId, nodeId) => {
 			updateSentenceAst(sentenceId, (ast) => nodeId === ast.id ? makeFormulaHole("α") : replaceFormulaNode(ast, nodeId, makeFormulaHole("α")));
 			setSelectedSlot(null);
 		}, [updateSentenceAst]);
-		const handleUnwrapNode = (0, import_react.useCallback)((sentenceId, nodeId) => {
+		const handleUnwrapNode = import_react.useCallback((sentenceId, nodeId) => {
 			updateSentenceAst(sentenceId, (ast) => {
 				const target = findNodeById(ast, nodeId);
 				if (!target) return ast;
@@ -17002,16 +17912,16 @@
 			});
 			setSelectedSlot(null);
 		}, [updateSentenceAst]);
-		const handleUpdateQuantifier = (0, import_react.useCallback)((sentenceId, quantifierId, updates) => {
+		const handleUpdateQuantifier = import_react.useCallback((sentenceId, quantifierId, updates) => {
 			updateSentenceAst(sentenceId, (ast) => updateQuantifierSettings(ast, quantifierId, updates));
 		}, [updateSentenceAst]);
-		const handleUpdateBinaryOp = (0, import_react.useCallback)((sentenceId, binaryId, op) => {
+		const handleUpdateBinaryOp = import_react.useCallback((sentenceId, binaryId, op) => {
 			updateSentenceAst(sentenceId, (ast) => updateBinaryOp(ast, binaryId, op));
 		}, [updateSentenceAst]);
-		const handleClearTerm = (0, import_react.useCallback)((sentenceId, atomId, termIndex) => {
+		const handleClearTerm = import_react.useCallback((sentenceId, atomId, termIndex) => {
 			updateSentenceAst(sentenceId, (ast) => updateAtomTerm(ast, atomId, termIndex, makeTermHole()));
 		}, [updateSentenceAst]);
-		const handleAddVariable = (0, import_react.useCallback)((symbol, note) => {
+		const handleAddVariable = import_react.useCallback((symbol, note) => {
 			const s = symbol.trim();
 			if (!/^[a-z][0-9]?$/.test(s)) return "Variablen bitte als Kleinbuchstaben eingeben (z.B. u, v, w, x1).";
 			if (vocabulary.variables.some((v) => v.symbol === s)) return `Variable „${s}“ existiert bereits.`;
@@ -17025,13 +17935,13 @@
 			}));
 			return null;
 		}, [vocabulary]);
-		const handleRemoveVariable = (0, import_react.useCallback)((symbol) => {
+		const handleRemoveVariable = import_react.useCallback((symbol) => {
 			setVocabulary((prev) => ({
 				...prev,
 				variables: prev.variables.filter((v) => v.symbol !== symbol)
 			}));
 		}, []);
-		const handleAddConstant = (0, import_react.useCallback)((symbol, meaning) => {
+		const handleAddConstant = import_react.useCallback((symbol, meaning) => {
 			const s = symbol.trim();
 			if (!/^[a-z][0-9]?$/.test(s)) return "Konstanten bitte als Kleinbuchstaben eingeben (z.B. e, k, s).";
 			if (vocabulary.constants.some((c) => c.symbol === s)) return `Konstante „${s}“ existiert bereits.`;
@@ -17045,13 +17955,13 @@
 			}));
 			return null;
 		}, [vocabulary]);
-		const handleRemoveConstant = (0, import_react.useCallback)((symbol) => {
+		const handleRemoveConstant = import_react.useCallback((symbol) => {
 			setVocabulary((prev) => ({
 				...prev,
 				constants: prev.constants.filter((c) => c.symbol !== symbol)
 			}));
 		}, []);
-		const handleAddPredicate = (0, import_react.useCallback)((symbol, arity, template) => {
+		const handleAddPredicate = import_react.useCallback((symbol, arity, template) => {
 			const s = symbol.trim();
 			if (!/^[A-Z][A-Z0-9]?$/.test(s)) return "Prädikate bitte als Großbuchstaben eingeben (z.B. L, M, R1).";
 			if (arity < 1 || arity > 5) return "Stelligkeit muss zwischen 1 und 5 liegen.";
@@ -17066,69 +17976,91 @@
 			}));
 			return null;
 		}, [vocabulary]);
-		const handleRemovePredicate = (0, import_react.useCallback)((symbol) => {
+		const handleRemovePredicate = import_react.useCallback((symbol) => {
 			setVocabulary((prev) => ({
 				...prev,
 				predicates: prev.predicates.filter((p) => p.symbol !== symbol)
 			}));
 		}, []);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "flex h-screen flex-col overflow-hidden bg-slate-50 text-slate-900",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)]",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "min-h-0 overflow-hidden",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockPalette, {
-						vocabulary,
-						selectedSlot,
-						onStartDrag: setActiveDrag,
-						onEndDrag: () => setActiveDrag(null),
-						onQuickInsert: handleQuickInsert,
-						onAddVariable: handleAddVariable,
-						onRemoveVariable: handleRemoveVariable,
-						onAddConstant: handleAddConstant,
-						onRemoveConstant: handleRemoveConstant,
-						onAddPredicate: handleAddPredicate,
-						onRemovePredicate: handleRemovePredicate
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("main", {
+				className: `grid min-h-0 flex-1 grid-cols-1 ${levelMode ? "lg:grid-cols-[290px_minmax(0,1fr)_350px]" : "lg:grid-cols-[290px_minmax(0,1fr)]"}`,
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "min-h-0 overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(BlockPalette, {
+							vocabulary,
+							selectedSlot,
+							onStartDrag: setActiveDrag,
+							onEndDrag: () => setActiveDrag(null),
+							onQuickInsert: handleQuickInsert,
+							onAddVariable: handleAddVariable,
+							onRemoveVariable: handleRemoveVariable,
+							onAddConstant: handleAddConstant,
+							onRemoveConstant: handleRemoveConstant,
+							onAddPredicate: handleAddPredicate,
+							onRemovePredicate: handleRemovePredicate
+						})
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "min-h-0 overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(BlockStage, {
+							sentences: levelMode ? levelSentences : analyzedSentences,
+							activeSentenceId: levelMode ? "challenge" : workspace.activeSentenceId,
+							vocabulary,
+							activeDrag,
+							selectedSlot,
+							hoveredBinderId,
+							highlightedNodeIds: emptyHighlights,
+							pulsedNodeId: null,
+							canUndo: levelMode ? challengeHistory.past.length > 0 : history.past.length > 0,
+							canRedo: levelMode ? challengeHistory.future.length > 0 : history.future.length > 0,
+							toastMessage,
+							levelMode,
+							solvedCount: solvedChallengeIds.length,
+							totalChallenges: LEVEL_CHALLENGES.length,
+							levelTitle: `Level ${activeChallenge.levelNumber}: ${activeChallenge.title}`,
+							onToggleLevelMode: handleToggleLevelMode,
+							onUndo: handleUndo,
+							onRedo: handleRedo,
+							onResetCanvas: handleResetCanvas,
+							onSelectSentence: handleSelectSentence,
+							onAddSentence: handleAddSentence,
+							onDuplicateSentence: handleDuplicateSentence,
+							onRemoveSentence: handleRemoveSentence,
+							onSelectSlot: setSelectedSlot,
+							onHoverBinder: setHoveredBinderId,
+							onDropOnFormula: handleDropOnFormula,
+							onDropOnTerm: handleDropOnTerm,
+							onDropOnQuantifierVar: handleDropOnQuantifierVar,
+							onDeleteNode: handleDeleteNode,
+							onUnwrapNode: handleUnwrapNode,
+							onUpdateQuantifier: handleUpdateQuantifier,
+							onUpdateBinaryOp: handleUpdateBinaryOp,
+							onClearTerm: handleClearTerm
+						})
+					}),
+					levelMode && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "min-h-0 overflow-hidden",
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(LevelModePanel, {
+							challenges: LEVEL_CHALLENGES,
+							activeChallengeId: activeChallenge.id,
+							solvedChallengeIds,
+							currentAst: challengeHistory.present,
+							currentAnalysis: challengeAnalysis,
+							onSelectChallenge: handleSelectChallenge,
+							onResetChallenge: handleResetChallenge,
+							onMarkSolved: handleMarkSolved,
+							onClose: handleToggleLevelMode
+						})
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "min-h-0 overflow-hidden",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BlockStage, {
-						sentences: analyzedSentences,
-						activeSentenceId: workspace.activeSentenceId,
-						vocabulary,
-						activeDrag,
-						selectedSlot,
-						hoveredBinderId,
-						highlightedNodeIds: emptyHighlights,
-						pulsedNodeId: null,
-						canUndo: history.past.length > 0,
-						canRedo: history.future.length > 0,
-						toastMessage,
-						onUndo: handleUndo,
-						onRedo: handleRedo,
-						onResetCanvas: handleResetCanvas,
-						onSelectSentence: handleSelectSentence,
-						onAddSentence: handleAddSentence,
-						onDuplicateSentence: handleDuplicateSentence,
-						onRemoveSentence: handleRemoveSentence,
-						onSelectSlot: setSelectedSlot,
-						onHoverBinder: setHoveredBinderId,
-						onDropOnFormula: handleDropOnFormula,
-						onDropOnTerm: handleDropOnTerm,
-						onDropOnQuantifierVar: handleDropOnQuantifierVar,
-						onDeleteNode: handleDeleteNode,
-						onUnwrapNode: handleUnwrapNode,
-						onUpdateQuantifier: handleUpdateQuantifier,
-						onUpdateBinaryOp: handleUpdateBinaryOp,
-						onClearTerm: handleClearTerm
-					})
-				})]
+				]
 			})
 		});
 	}
 	// src/main.tsx
-	(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
+	import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ import_jsx_runtime.jsx(App, {}));
 })();
 
   </script>
